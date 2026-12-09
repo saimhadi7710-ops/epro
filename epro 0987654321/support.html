@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | Alberto Watch Company</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .support-hero {
+            min-height: 350px;
+            background: linear-gradient(90deg, #08080c, #17130c, #08080c);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .support-hero p {
+            color: #c9a24b;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        .support-hero h1 {
+            color: white;
+            font-size: 55px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin: 15px 0;
+        }
+
+        .support-hero h1 span {
+            color: #c9a24b;
+        }
+
+        .support-hero .desc {
+            color: #bbb;
+            max-width: 600px;
+        }
+
+        .support-section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 24px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading small {
+            color: #c9a24b;
+            letter-spacing: 5px;
+        }
+
+        .heading h2 {
+            color: white;
+            font-size: 38px;
+            font-weight: 300;
+            margin: 12px 0;
+        }
+
+        .heading p {
+            color: #aaa;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .support-card {
+            background: #13131b;
+            border: 1px solid #38302a;
+            padding: 30px;
+            transition: .3s;
+        }
+
+        .support-card:hover {
+            border-color: #c9a24b;
+            transform: translateY(-6px);
+        }
+
+        .support-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .support-card h3 {
+            color: #c9a24b;
+            margin-bottom: 12px;
+        }
+
+        .support-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .faq-area {
+            background: #101018;
+        }
+
+        .faq-item {
+            max-width: 850px;
+            margin: 12px auto;
+            background: #191923;
+            border: 1px solid #38302a;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px;
+            background: none;
+            color: white;
+            border: 0;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .faq-question span {
+            color: #c9a24b;
+            font-size: 20px;
+        }
+
+        .faq-answer {
+            display: none;
+            color: #aaa;
+            padding: 0 20px 20px;
+            line-height: 1.8;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-item.open .faq-question {
+            color: #c9a24b;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 30px;
+        }
+
+        .contact-box {
+            background: #13131b;
+            border: 1px solid #38302a;
+            padding: 30px;
+        }
+
+        .contact-box h3 {
+            color: #c9a24b;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            color: #aaa;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .contact-box input,
+        .contact-box select,
+        .contact-box textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #09090e;
+            color: white;
+            border: 1px solid #494034;
+            font-family: inherit;
+        }
+
+        .contact-box textarea {
+            height: 130px;
+        }
+
+        .gold-btn {
+            background: #c9a24b;
+            color: #111;
+            border: 1px solid #c9a24b;
+            padding: 14px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .gold-btn:hover {
+            background: transparent;
+            color: #c9a24b;
+        }
+
+        .result {
+            color: #c9a24b;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        @media(max-width:750px) {
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-hero h1 {
+                font-size: 38px;
+            }
+
+            .heading h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="topbar">
+        <a href="intro.html" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6" />
+                <line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="4" fill="#c9a24b" />
+            </svg>
+            <span class="brand-name">
+                ALBERTO
+                <small>WATCH COMPANY</small>
+            </span>
+        </a>
+
+        <button class="burger" id="burger">&#9776;</button>
+
+        <nav class="menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="technology.html">Technology</a>
+            <a href="prices.html">Price List</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="stores.html">Store Locator</a>
+            <a href="support.html" class="active">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sitemap.html">Site Map</a>
+        </nav>
+
+        <div class="visitors">
+            Visitors: <strong id="visitCount">0</strong>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="support-hero">
+        <p>ALBERTO WATCH COMPANY</p>
+        <h1>CUSTOMER <span>SUPPORT</span></h1>
+        <div class="desc">
+            We are here to help you with your luxury timepiece.
+            Experience premium customer care and assistance.
+        </div>
+    </section>
+
+    <!-- SUPPORT SERVICES -->
+    <section class="support-section">
+        <div class="heading">
+            <small>WE ARE HERE FOR YOU</small>
+            <h2>How Can We Help?</h2>
+            <p>Explore our customer support services.</p>
+        </div>
+
+        <div class="support-grid">
+
+            <div class="support-card">
+                <div class="icon">⌚</div>
+                <h3>Product Assistance</h3>
+                <p>Get information about our watches,
+                    collections and product features.</p>
+            </div>
+
+            <div class="support-card">
+                <div class="icon">📦</div>
+                <h3>Orders & Delivery</h3>
+                <p>Get assistance with your orders,
+                    shipping and delivery enquiries.</p>
+            </div>
+
+            <div class="support-card">
+                <div class="icon">✦</div>
+                <h3>Warranty Support</h3>
+                <p>Find assistance regarding warranty
+                    coverage and watch servicing.</p>
+            </div>
+
+            <div class="support-card">
+                <div class="icon">⚙</div>
+                <h3>Repairs & Maintenance</h3>
+                <p>Get professional assistance with
+                    watch repairs and maintenance.</p>
+            </div>
+
+            <div class="support-card">
+                <div class="icon">↩</div>
+                <h3>Returns & Exchanges</h3>
+                <p>Learn about return and exchange
+                    enquiries for your purchases.</p>
+            </div>
+
+            <div class="support-card">
+                <div class="icon">☎</div>
+                <h3>Customer Care</h3>
+                <p>Contact our team for general
+                    questions and assistance.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-area">
+        <div class="support-section">
+            <div class="heading">
+                <small>HELP CENTER</small>
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions.</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I place an order?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Visit our collection page, select your preferred
+                    watch and contact our team for ordering assistance.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Do you provide warranty?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Warranty information depends on the product
+                    and its purchase conditions. Contact our support team.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I check my order?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Enter your order reference in the order enquiry
+                    section below to view the enquiry confirmation.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I request watch repairs?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes, submit a service enquiry using our
+                    customer support form.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I contact customer support?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Complete the contact form below with your
+                    details and enquiry.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER ENQUIRY -->
+    <section class="support-section">
+        <div class="heading">
+            <small>ORDER ASSISTANCE</small>
+            <h2>Order Enquiry</h2>
+            <p>Enter your order reference below.</p>
+        </div>
+
+        <div class="contact-box">
+            <input type="text" id="orderNumber" placeholder="Enter Your Order ID">
+            <button class="gold-btn" id="trackBtn">
+                CHECK ORDER
+            </button>
+            <p class="result" id="orderResult"></p>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="support-section">
+        <div class="heading">
+            <small>GET IN TOUCH</small>
+            <h2>Contact Our Support Team</h2>
+            <p>We would love to hear from you.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h3>Customer Assistance</h3>
+                <p>✦ Product Information</p>
+                <p>✦ Orders & Delivery Enquiries</p>
+                <p>✦ Warranty Assistance</p>
+                <p>✦ Repairs & Maintenance</p>
+                <p>✦ Returns & Exchanges</p>
+                <p>✦ General Questions</p>
+            </div>
+
+            <form class="contact-box" id="supportForm">
+                <h3>Send An Enquiry</h3>
+
+                <input type="text" id="customerName" placeholder="Your Full Name" required>
+
+                <input type="email" id="customerEmail" placeholder="Your Email Address" required>
+
+                <select id="supportSubject" required>
+                    <option value="">Select Support Topic</option>
+                    <option>Order Enquiry</option>
+                    <option>Warranty Support</option>
+                    <option>Repairs & Service</option>
+                    <option>Shipping & Delivery</option>
+                    <option>Returns & Exchanges</option>
+                    <option>General Enquiry</option>
+                </select>
+
+                <input type="text" id="customerOrder" placeholder="Order ID (Optional)">
+
+                <textarea id="customerMessage" placeholder="Describe your enquiry..." required></textarea>
+
+                <button type="submit" class="gold-btn">
+                    SUBMIT ENQUIRY
+                </button>
+
+                <p class="result" id="formResult"></p>
+            </form>
+        </div>
+    </section>
+
+   
+        <div class="copyright">
+            © 2026 Alberto Watch Company. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // MOBILE MENU
+        const burger = document.getElementById("burger");
+        const menu = document.getElementById("menu");
+
+        burger.addEventListener("click", () => {
+            menu.classList.toggle("show");
+        });
+
+        // FAQ ACCORDION
+        document.querySelectorAll(".faq-question").forEach(button => {
+            button.addEventListener("click", () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains("open");
+
+                document.querySelectorAll(".faq-item").forEach(faq => {
+                    faq.classList.remove("open");
+                    faq.querySelector("span").textContent = "+";
+                });
+
+                if (!isOpen) {
+                    item.classList.add("open");
+                    button.querySelector("span").textContent = "−";
+                }
+            });
+        });
+
+        // ORDER ENQUIRY
+        document.getElementById("trackBtn").addEventListener("click", () => {
+            const order = document.getElementById("orderNumber").value.trim();
+            const result = document.getElementById("orderResult");
+
+            if (!order) {
+                result.textContent = "Please enter your Order ID.";
+                return;
+            }
+
+            result.textContent =
+                "Order reference " + order +
+                " received. Contact our support team to confirm its status.";
+        });
+
+        // SUPPORT FORM
+        document.getElementById("supportForm").addEventListener("submit", event => {
+            event.preventDefault();
+
+            const name = document.getElementById("customerName").value.trim();
+            const email = document.getElementById("customerEmail").value.trim();
+            const subject = document.getElementById("supportSubject").value;
+            const message = document.getElementById("customerMessage").value.trim();
+
+            const result = document.getElementById("formResult");
+
+            if (!name || !email || !subject || !message) {
+                result.textContent = "Please complete all required fields.";
+                return;
+            }
+
+            result.textContent =
+                "Thank you, " + name +
+                "! Your enquiry has been validated. A backend or email service is needed to actually send it.";
+
+            event.target.reset();
+        });
+    </script>
+
+</body>
+
+</html>

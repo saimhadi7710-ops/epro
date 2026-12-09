@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price List | Alberto Watch Company</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ----- intro ----- */
+        .p-intro {
+            text-align: center;
+            padding: 80px 24px 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .p-intro h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .p-intro p {
+            color: #d6d6de;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* ----- highlight numbers ----- */
+        .p-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .p-stats .box {
+            border: 1px solid rgba(201, 162, 75, .4);
+            background: linear-gradient(180deg, #16161e, #0e0e14);
+            padding: 26px 10px;
+        }
+
+        .p-stats strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            color: #e3bd5f;
+            font-weight: 700;
+        }
+
+        .p-stats span {
+            display: block;
+            margin-top: 6px;
+            color: #bdbdc6;
+            font-size: 10px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* ----- toolbar ----- */
+        .p-tools {
+            max-width: 1100px;
+            margin: 50px auto 0;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .p-tools input,
+        .p-tools select {
+            background: #101018;
+            border: 1px solid rgba(201, 162, 75, .55);
+            color: #fff;
+            padding: 15px 18px;
+            font-size: 14px;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: .5px;
+        }
+
+        .p-tools input:focus,
+        .p-tools select:focus {
+            outline: none;
+            border-color: #c9a24b;
+            box-shadow: 0 0 16px rgba(201, 162, 75, .22);
+        }
+
+        .p-tools select option {
+            background: #101018;
+        }
+
+        .p-count {
+            max-width: 1100px;
+            margin: 18px auto 0;
+            padding: 0 24px;
+            color: #c9a24b;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* ----- price table ----- */
+        .p-wrap {
+            max-width: 1100px;
+            margin: 20px auto 0;
+            padding: 0 24px;
+        }
+
+        .p-scroll {
+            overflow-x: auto;
+            border: 1px solid rgba(201, 162, 75, .4);
+            background: #0b0b10;
+        }
+
+        .ptable {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        .ptable th {
+            background: #8c1d2f;
+            color: #fff;
+            padding: 17px 16px;
+            text-align: left;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .ptable th.sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .ptable th.sortable:hover {
+            background: #a82339;
+        }
+
+        .ptable td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #1d1d27;
+            color: #e6e6ec;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .ptable tr.row {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .7s ease, transform .7s ease, background .3s;
+            cursor: pointer;
+        }
+
+        .ptable tr.row.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        .ptable tr.row:hover td {
+            background: #16161e;
+        }
+
+        .ptable img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border: 1px solid rgba(201, 162, 75, .45);
+            display: block;
+        }
+
+        .ptable .nm {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .ptable .br {
+            color: #c9a24b;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .ptable .pr {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #e3bd5f;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 9px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            border: 1px solid #c9a24b;
+            color: #c9a24b;
+        }
+
+        .p-empty {
+            text-align: center;
+            color: #bbb;
+            padding: 50px 0;
+            font-size: 18px;
+        }
+
+        /* ----- how to buy ----- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .step .no {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            color: #c9a24b;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .step h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: #fff;
+            font-weight: 700;
+            margin: 10px 0 8px;
+        }
+
+        .step p {
+            color: #d6d6de;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ----- popup ----- */
+        .price-modal .modal-box {
+            max-width: 760px;
+            border: 0;
+            background: #0c0c11;
+            padding: 0;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .8);
+        }
+
+        .price-modal .close {
+            color: #c9a24b;
+            z-index: 5;
+        }
+
+        .pm {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .pm img {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            max-height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pm .txt {
+            padding: 40px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .pm .tg {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: #c9a24b;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .pm h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .pm .lp {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: #e3bd5f;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pm p {
+            color: #d6d6de;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 900px) {
+
+            .p-stats,
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .p-tools {
+                grid-template-columns: 1fr;
+            }
+
+            .pm {
+                grid-template-columns: 1fr;
+            }
+
+            .p-intro h2 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6" />
+                <line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="4" fill="#c9a24b" />
+            </svg>
+            <span class="brand-name">ALBERTO <small>WATCH COMPANY</small></span>
+        </a>
+        <button class="burger" id="burger">&#9776;</button>
+        <nav class="menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="technology.html">Technology</a>
+            <a href="prices.html">Price List</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="stores.html">Store Locator</a>
+            <a href="support.html">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sitemap.html">Site Map</a>
+        </nav>
+        <div class="visitors">Visitors: <strong id="visitCount">0</strong></div>
+    </header>
+
+    <section class="page-banner">
+        <p>TRANSPARENT PRICING</p>
+        <h1>Price List</h1>
+    </section>
+
+    <section class="p-intro">
+        <h2 class="reveal">Every timepiece, every price</h2>
+        <p class="reveal d1">All prices are in Pakistani rupees and include our two year international warranty. Search
+            by name, filter by category, or sort to find the watch that suits your budget.</p>
+    </section>
+
+    <div class="p-stats">
+        <div class="box reveal"><strong id="stCount">0</strong><span>Watches</span></div>
+        <div class="box reveal d1"><strong id="stLow">0</strong><span>Starting from</span></div>
+        <div class="box reveal d2"><strong id="stHigh">0</strong><span>Up to</span></div>
+        <div class="box reveal d3"><strong>2 Years</strong><span>Warranty</span></div>
+    </div>
+
+    <div class="p-tools">
+        <input type="text" id="pSearch" placeholder="Search by watch name or brand">
+        <select id="pCat">
+            <option value="All">All categories</option>
+            <option value="Vintage">Vintage</option>
+            <option value="Luxury">Luxury</option>
+            <option value="Classic">Classic</option>
+            <option value="Sports">Sports</option>
+            <option value="Smart">Smart Watches</option>
+        </select>
+        <select id="pSort">
+            <option value="default">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+    </div>
+    <div class="p-count" id="pCount"></div>
+
+    <div class="p-wrap">
+        <div class="p-scroll">
+            <table class="ptable">
+                <thead>
+                    <tr>
+                        <th>Watch</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Movement</th>
+                        <th>Price (PKR)</th>
+                    </tr>
+                </thead>
+                <tbody id="pBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <section class="section dark" style="margin-top:80px">
+        <div class="inner">
+            <p class="sec-eyebrow">SIMPLE AND SECURE</p>
+            <h2 class="sec-title">How to Buy</h2>
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="no">01</div>
+                    <h4>Choose</h4>
+                    <p>Pick your watch from the collection or this price list.</p>
+                </div>
+                <div class="step reveal d1">
+                    <div class="no">02</div>
+                    <h4>Enquire</h4>
+                    <p>Fill in a short form with your details and preferred store.</p>
+                </div>
+                <div class="step reveal d2">
+                    <div class="no">03</div>
+                    <h4>Confirm</h4>
+                    <p>Our team calls you to confirm the order and payment.</p>
+                </div>
+                <div class="step reveal d3">
+                    <div class="no">04</div>
+                    <h4>Receive</h4>
+                    <p>Collect it in store or get it delivered in luxury packaging.</p>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:44px"><a href="collection.html" class="btn">Shop the Collection</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="sec-eyebrow">GOOD TO KNOW</p>
+        <h2 class="sec-title">Pricing Questions</h2>
+        <div class="faq">
+            <div class="faq-item"><button class="faq-q">Do the prices include tax? <span>+</span></button>
+                <div class="faq-a">Yes. The prices shown include all taxes. There are no hidden charges.</div>
+            </div>
+            <div class="faq-item"><button class="faq-q">Can I pay in instalments? <span>+</span></button>
+                <div class="faq-a">Yes, selected bank cards offer 6 and 12 month instalment plans. Ask our team in
+                    store.</div>
+            </div>
+            <div class="faq-item"><button class="faq-q">Is the price negotiable? <span>+</span></button>
+                <div class="faq-a">Our prices are fixed so every customer gets the same fair price.</div>
+            </div>
+            <div class="faq-item"><button class="faq-q">Do you buy or exchange old watches? <span>+</span></button>
+                <div class="faq-a">Yes. Bring your watch for a free appraisal and we can offer an exchange value.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- details popup -->
+    <div class="modal price-modal" id="pModal">
+        <div class="modal-box"><button class="close">&times;</button>
+            <div id="pModalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="cols">
+            <div>
+                <h4>ALBERTO</h4>
+                <p>Time, Luxury and Elegance Every Second. Proudly serving Pakistan since 1998.</p>
+            </div>
+            <div>
+                <h4>EXPLORE</h4><a href="collection.html">Collection</a><a href="prices.html">Price List</a><a
+                    href="gallery.html">Gallery</a><a href="technology.html">Technology</a>
+            </div>
+            <div>
+                <h4>COMPANY</h4><a href="about.html">About Us</a><a href="stores.html">Store Locator</a><a
+                    href="support.html">Support</a><a href="sitemap.html">Site Map</a>
+            </div>
+            <div>
+                <h4>CONTACT</h4>
+                <p>albertowatch@albertowatch.com</p>
+                <p>+92 300 1234567</p>
+                <p>12 Clock Tower Road, Karachi</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="ticker">
+        <div class="ticker-track" id="tickerText">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // ===== folder where the watch pictures are kept =====
+        // use 'imajes/' if they are inside the imajes folder, or '' if they sit beside prices.html
+        var IMG_FOLDER = 'imajes/';
+
+        // ================= WATCH DATA (same 22 watches as the collection) =================
+        var watches = [
+            { id: 1, name: 'Heritage 1950', brand: 'Bulova', cat: 'Vintage', price: 125000, img: 'watch-01.jpg', movement: 'Hand wound', desc: 'A classic mid-century dress watch with a domed crystal and a warm cream dial.' },
+            { id: 2, name: 'Retro Chrono', brand: 'Citizen', cat: 'Vintage', price: 105000, img: 'watch-02.jpg', movement: 'Quartz', desc: 'A vintage styled chronograph with crisp sub-dials and a retro feel.' },
+            { id: 3, name: 'Pocket Heirloom', brand: 'Alberto', cat: 'Vintage', price: 172000, img: 'watch-03.jpg', movement: 'Manual', desc: 'A restored pocket watch with an engraved case and roman numerals.' },
+            { id: 4, name: 'Aviator 1960', brand: 'Bulova', cat: 'Vintage', price: 142000, img: 'watch-04.jpg', movement: 'Automatic', desc: 'A pilot inspired design with luminous hands and a clean dial.' },
+            { id: 5, name: 'Railway 1948', brand: 'Alberto', cat: 'Vintage', price: 192000, img: 'watch-05.jpg', movement: 'Hand wound', desc: 'A railway-era watch with a bold, easy to read dial.' },
+            { id: 6, name: 'Submariner Style', brand: 'Rolex', cat: 'Luxury', price: 2650000, img: 'watch-06.jpg', movement: 'Automatic', desc: 'An icon of luxury diving watches with a rotating ceramic bezel.' },
+            { id: 7, name: 'Datejust Gold', brand: 'Rolex', cat: 'Luxury', price: 4100000, img: 'watch-07.jpg', movement: 'Automatic', desc: 'An elegant gold dress watch with a date window and a fluted bezel.' },
+            { id: 8, name: 'Oyster Perpetual', brand: 'Rolex', cat: 'Luxury', price: 2180000, img: 'watch-08.jpg', movement: 'Automatic', desc: 'Pure, simple and perfectly proportioned everyday luxury.' },
+            { id: 9, name: 'Skeleton Royale', brand: 'Alberto', cat: 'Luxury', price: 890000, img: 'watch-09.jpg', movement: 'Automatic', desc: 'See the movement work through an open skeleton dial.' },
+            { id: 10, name: 'Lady Runway', brand: 'Michael Kors', cat: 'Luxury', price: 82000, img: 'watch-10.jpg', movement: 'Quartz', desc: 'A fashion forward watch with sparkling crystal accents.' },
+            { id: 11, name: 'Gentleman 1972', brand: 'Alberto', cat: 'Classic', price: 150000, img: 'watch-11.jpg', movement: 'Automatic', desc: 'A slim dress watch inspired by 1970s elegance.' },
+            { id: 12, name: 'Classic Date', brand: 'Citizen', cat: 'Classic', price: 118000, img: 'watch-12.jpg', movement: 'Quartz', desc: 'Simple, reliable and elegant with a day-date window.' },
+            { id: 13, name: 'Moonlit Dress', brand: 'Bulova', cat: 'Classic', price: 156000, img: 'watch-13.jpg', movement: 'Automatic', desc: 'A moon-phase dress watch with a deep blue dial.' },
+            { id: 14, name: 'Rose Cascade', brand: 'Michael Kors', cat: 'Classic', price: 94000, img: 'watch-14.jpg', movement: 'Quartz', desc: 'A sparkling bracelet watch for special evenings.' },
+            { id: 15, name: 'Eco-Drive Titan', brand: 'Citizen', cat: 'Sports', price: 202000, img: 'watch-15.jpg', movement: 'Eco-Drive solar', desc: 'Light powered, light weight and scratch resistant.' },
+            { id: 16, name: 'Chronograph One', brand: 'Citizen', cat: 'Sports', price: 248000, img: 'watch-16.jpg', movement: 'Eco-Drive solar', desc: 'A precise sports chronograph that never needs a battery.' },
+            { id: 17, name: 'Diver Pro 300', brand: 'Alberto', cat: 'Sports', price: 176000, img: 'watch-17.jpg', movement: 'Automatic', desc: 'A rugged diver with a luminous dial and a screw-down crown.' },
+            { id: 18, name: 'Racing Edition', brand: 'Bulova', cat: 'Sports', price: 134000, img: 'watch-18.jpg', movement: 'Quartz', desc: 'A bold racing chronograph with a tachymeter scale.' },
+            { id: 19, name: 'Smart Pulse', brand: 'Alberto', cat: 'Smart', price: 56000, img: 'watch-19.jpg', movement: 'Digital', desc: 'Heart rate, sleep tracking and a 7 day battery.' },
+            { id: 20, name: 'Smart Access', brand: 'Michael Kors', cat: 'Smart', price: 98000, img: 'watch-20.jpg', movement: 'Digital', desc: 'A touchscreen smartwatch with GPS and contactless payments.' },
+            { id: 21, name: 'CZ Smart', brand: 'Citizen', cat: 'Smart', price: 110000, img: 'watch-21.jpg', movement: 'Digital', desc: 'A sport smartwatch with a built-in speaker and fitness modes.' },
+            { id: 22, name: 'Smart Hybrid', brand: 'Bulova', cat: 'Smart', price: 88000, img: 'watch-22.jpg', movement: 'Hybrid', desc: 'Real hands with smart notifications and activity tracking.' }
+        ];
+        var catNames = { Vintage: 'Vintage', Luxury: 'Luxury', Classic: 'Classic', Sports: 'Sports', Smart: 'Smart Watches' };
+
+        function money(n) { return 'Rs. ' + n.toLocaleString('en-PK'); }
+        function pic(w) { return IMG_FOLDER + w.img; }
+        function find(id) { return watches.filter(function (x) { return x.id == id; })[0]; }
+
+        // ===== numbers at the top =====
+        (function () {
+            var prices = watches.map(function (w) { return w.price; });
+            $('stCount').textContent = watches.length;
+            $('stLow').textContent = money(Math.min.apply(null, prices));
+            $('stHigh').textContent = money(Math.max.apply(null, prices));
+        })();
+
+        // ===== reveal each table row as it scrolls into view =====
+        var rowObserver = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rowObserver.unobserve(en.target); } });
+        }, { threshold: .1 });
+
+        // ===== search + filter + sort =====
+        function renderTable() {
+            var q = $('pSearch').value.toLowerCase().trim();
+            var cat = $('pCat').value;
+            var sort = $('pSort').value;
+            var list = watches.filter(function (w) {
+                var okCat = cat === 'All' || w.cat === cat;
+                var okText = !q || (w.name + ' ' + w.brand + ' ' + w.cat + ' ' + w.movement).toLowerCase().indexOf(q) !== -1;
+                return okCat && okText;
+            });
+            if (sort === 'low') list.sort(function (a, b) { return a.price - b.price; });
+            if (sort === 'high') list.sort(function (a, b) { return b.price - a.price; });
+            if (sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+            var html = '';
+            list.forEach(function (w) {
+                html += '<tr class="row" data-id="' + w.id + '"><td><img src="' + pic(w) + '" alt="' + w.name + '"></td>' +
+                    '<td><div class="nm">' + w.name + '</div><div class="br">' + w.brand + '</div></td>' +
+                    '<td><span class="badge">' + catNames[w.cat] + '</span></td>' +
+                    '<td>' + w.movement + '</td><td class="pr">' + money(w.price) + '</td></tr>';
+            });
+            if (!list.length) html = '<tr><td colspan="5" class="p-empty">No watches found. Try another name or category.</td></tr>';
+            $('pBody').innerHTML = html;
+            $('pCount').textContent = list.length + ' watch' + (list.length === 1 ? '' : 'es') + ' shown';
+            document.querySelectorAll('#pBody tr.row').forEach(function (r) { rowObserver.observe(r); });
+        }
+        $('pSearch').addEventListener('input', renderTable);
+        $('pCat').addEventListener('change', renderTable);
+        $('pSort').addEventListener('change', renderTable);
+
+        // ===== details popup when a row is clicked =====
+        $('pBody').addEventListener('click', function (e) {
+            var r = e.target.closest('tr.row'); if (!r) return;
+            var w = find(r.getAttribute('data-id'));
+            $('pModalBody').innerHTML = '<div class="pm"><img src="' + pic(w) + '" alt="' + w.name + '"><div class="txt">' +
+                '<div class="tg">' + w.brand + ' | ' + catNames[w.cat] + '</div><h3>' + w.name + '</h3>' +
+                '<div class="lp">' + money(w.price) + '</div><p>' + w.desc + '</p>' +
+                '<a href="collection.html" class="btn">View in Collection</a></div></div>';
+            openModal('pModal');
+        });
+
+        renderTable();
+    </script>
+</body>
+
+</html>

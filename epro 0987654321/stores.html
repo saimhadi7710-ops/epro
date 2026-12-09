@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Locator | Alberto Watch Company</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .s-intro {
+            text-align: center;
+            padding: 80px 24px 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .s-intro h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .s-intro p {
+            color: #d6d6de;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .store {
+            background: linear-gradient(180deg, #16161e, #0e0e14);
+            border: 1px solid rgba(201, 162, 75, .45);
+            padding: 10px;
+            transition: .4s;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .5);
+        }
+
+        .store:hover {
+            transform: translateY(-8px);
+            border-color: #c9a24b;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, .6), 0 0 20px rgba(201, 162, 75, .22);
+        }
+
+        .store .imgbox {
+            position: relative;
+            overflow: hidden;
+            background: #1a1a22;
+        }
+
+        .store img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            transition: transform .7s;
+        }
+
+        .store:hover img {
+            transform: scale(1.08);
+        }
+
+        .store .tagx {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #c9a24b;
+            color: #111;
+            font-size: 9px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            padding: 6px 12px;
+            text-transform: uppercase;
+        }
+
+        .store .tagx.soon {
+            background: #8c1d2f;
+            color: #fff;
+        }
+
+        .store .in {
+            padding: 22px 12px 14px;
+        }
+
+        .store h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .store .city {
+            color: #c9a24b;
+            font-size: 10px;
+            letter-spacing: 5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .store .line {
+            display: flex;
+            gap: 10px;
+            color: #d6d6de;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .store .line b {
+            color: #c9a24b;
+            min-width: 62px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-top: 3px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 6px 0 14px;
+            color: #bbb;
+        }
+
+        .status::before {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #777;
+        }
+
+        .status.open {
+            color: #6fd08c;
+        }
+
+        .status.open::before {
+            background: #6fd08c;
+            box-shadow: 0 0 10px #6fd08c;
+        }
+
+        .status.closed {
+            color: #e57373;
+        }
+
+        .status.closed::before {
+            background: #e57373;
+        }
+
+        .status.soon {
+            color: #e3bd5f;
+        }
+
+        .status.soon::before {
+            background: #e3bd5f;
+        }
+
+        .store .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .count {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .count div {
+            background: #101018;
+            border: 1px solid rgba(201, 162, 75, .5);
+            padding: 20px 10px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .count strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: #e3bd5f;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .count span {
+            display: block;
+            margin-top: 8px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #bdbdc6;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .map-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .map-tabs button {
+            background: transparent;
+            color: #eee;
+            border: 1px solid #3a3a4a;
+            padding: 12px 26px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .map-tabs button:hover {
+            border-color: #c9a24b;
+            color: #c9a24b;
+        }
+
+        .map-tabs button.on {
+            background: #c9a24b;
+            color: #111;
+            border-color: #c9a24b;
+        }
+
+        .map-frame {
+            border: 1px solid rgba(201, 162, 75, .5);
+            padding: 8px;
+            background: #0c0c11;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 480px;
+            border: 0;
+            display: block;
+            background: #15151c;
+        }
+
+        .map-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 18px;
+            color: #d6d6de;
+        }
+
+        .near {
+            text-align: center;
+            margin-top: 28px;
+            color: #e3bd5f;
+            letter-spacing: 2px;
+        }
+
+        .svc {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .svc .card {
+            text-align: center;
+        }
+
+        .svc .ic {
+            font-size: 34px;
+            color: #c9a24b;
+            margin-bottom: 8px;
+        }
+
+        .hours {
+            max-width: 640px;
+            margin: 0 auto;
+            border: 1px solid rgba(201, 162, 75, .4);
+        }
+
+        .hours .hr {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid #22222c;
+            color: #e6e6ec;
+            font-size: 14px;
+        }
+
+        .hours .hr:last-child {
+            border-bottom: 0;
+        }
+
+        .hours .hr b {
+            color: #c9a24b;
+            letter-spacing: 2px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .hours .hr.today {
+            background: rgba(201, 162, 75, .12);
+        }
+
+        .story-modal .modal-box {
+            max-width: 780px;
+            border: 0;
+            background: #0c0c11;
+            padding: 0;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .8);
+        }
+
+        .story-modal .close {
+            color: #c9a24b;
+            z-index: 5;
+        }
+
+        .st-img {
+            height: 220px;
+            background-color: #15151c;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .st-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, #0c0c11);
+        }
+
+        .st-body {
+            padding: 10px 44px 44px;
+        }
+
+        .st-body .tg {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: #c9a24b;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .st-body h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .st-body p {
+            color: #d6d6de;
+            font-size: 15px;
+            line-height: 1.95;
+            margin-bottom: 14px;
+        }
+
+        .st-body .urdu-h {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+            color: #c9a24b;
+            font-size: 24px;
+            margin-top: 26px;
+            border-top: 1px solid rgba(201, 162, 75, .4);
+            padding-top: 22px;
+        }
+
+        .st-body .urdu p {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+            font-size: 19px;
+            line-height: 2.5;
+            color: #e8e8ee;
+        }
+
+        @media (max-width: 1000px) {
+            .store-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .svc {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .s-intro h2 {
+                font-size: 38px;
+            }
+
+            .count div {
+                min-width: 70px;
+            }
+
+            .count strong {
+                font-size: 34px;
+            }
+
+            .st-body {
+                padding: 10px 24px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6" />
+                <line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="4" fill="#c9a24b" />
+            </svg>
+            <span class="brand-name">ALBERTO <small>WATCH COMPANY</small></span>
+        </a>
+        <button class="burger" id="burger">&#9776;</button>
+        <nav class="menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="technology.html">Technology</a>
+            <a href="prices.html">Price List</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="stores.html">Store Locator</a>
+            <a href="support.html">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sitemap.html">Site Map</a>
+        </nav>
+        <div class="visitors">Visitors: <strong id="visitCount">0</strong></div>
+    </header>
+
+    <section class="page-banner">
+        <p>VISIT US</p>
+        <h1>Store Locator</h1>
+    </section>
+
+    <section class="s-intro">
+        <h2 class="reveal">Experience time in person</h2>
+        <p class="reveal d1">Visit one of our boutiques to try on a watch, meet our master watchmakers and enjoy a free
+            appraisal. Two stores are open today, and a third is on its way.</p>
+    </section>
+
+    <section class="section">
+        <div class="store-grid">
+
+            <div class="store reveal">
+                <div class="imgbox"><img src="WhatsApp Image 2026-12-03 at 23.58.11 (1).jpeg" alt="Karachi store">
+                    <div class="tagx">Flagship</div>
+                </div>
+                <div class="in">
+                    <div class="city">KARACHI</div>
+                    <h3>Karachi Main Store</h3>
+                    <div class="status" id="stKhi">Checking...</div>
+                    <div class="line"><b>Address</b><span>12 Clock Tower Road, Saddar, Karachi</span></div>
+                    <div class="line"><b>Phone</b><span>+92 21 3456 7890</span></div>
+                    <div class="line"><b>Hours</b><span>Mon to Sat, 10:00 to 20:00</span></div>
+                    <div class="line"><b>Email</b><span>karachi@albertowatch.com</span></div>
+                    <div class="row"><button class="btn small" data-story="khi">Our Story</button><button
+                            class="btn small ghost" data-map="khi">View Map</button></div>
+                </div>
+            </div>
+
+            <div class="store reveal d1">
+                <div class="imgbox"><img src="WhatsApp Image 2026-12-03 at 23.58.12.jpeg" alt="Lahore store">
+                    <div class="tagx">Branch</div>
+                </div>
+                <div class="in">
+                    <div class="city">LAHORE</div>
+                    <h3>Lahore Branch</h3>
+                    <div class="status" id="stLhr">Checking...</div>
+                    <div class="line"><b>Address</b><span>Shop 5, Mall of Time, Gulberg, Lahore</span></div>
+                    <div class="line"><b>Phone</b><span>+92 42 3567 8901</span></div>
+                    <div class="line"><b>Hours</b><span>Daily, 11:00 to 21:00</span></div>
+                    <div class="line"><b>Email</b><span>lahore@albertowatch.com</span></div>
+                    <div class="row"><button class="btn small" data-story="lhr">Our Story</button><button
+                            class="btn small ghost" data-map="lhr">View Map</button></div>
+                </div>
+            </div>
+
+            <div class="store reveal d2">
+                <div class="imgbox"><img src="WhatsApp Image 2026-12-03 at 23.58.12 (1).jpeg" alt="Islamabad store">
+                    <div class="tagx soon">Opening Soon</div>
+                </div>
+                <div class="in">
+                    <div class="city">ISLAMABAD</div>
+                    <h3>Islamabad Boutique</h3>
+                    <div class="status soon">Coming soon</div>
+                    <div class="line"><b>Address</b><span>Centaurus Mall, Jinnah Avenue, Islamabad</span></div>
+                    <div class="line"><b>Opens</b><span>1 March 2027</span></div>
+                    <div class="line"><b>Plan</b><span>Luxury boutique and watch repair lounge</span></div>
+                    <div class="row"><button class="btn small" data-story="isb">Our Plan</button><button
+                            class="btn small ghost" data-map="isb">View Map</button></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section dark">
+        <div class="inner" style="text-align:center">
+            <p class="sec-eyebrow">COMING SOON</p>
+            <h2 class="sec-title" style="margin-bottom:10px">Islamabad Opens In</h2>
+            <div class="count">
+                <div><strong id="cdD">0</strong><span>Days</span></div>
+                <div><strong id="cdH">0</strong><span>Hours</span></div>
+                <div><strong id="cdM">0</strong><span>Minutes</span></div>
+                <div><strong id="cdS">0</strong><span>Seconds</span></div>
+            </div>
+            <p style="color:#bdbdc6">Our third boutique brings the full Alberto collection to the capital.</p>
+        </div>
+    </section>
+
+    <section class="section" id="mapSec">
+        <p class="sec-eyebrow">FIND US</p>
+        <h2 class="sec-title">Live Map</h2>
+        <div class="map-tabs" id="mapTabs">
+            <button data-m="khi" class="on">Karachi</button>
+            <button data-m="lhr">Lahore</button>
+            <button data-m="isb">Islamabad (soon)</button>
+        </div>
+        <div class="map-frame"><iframe id="mapFrame"
+                src="https://maps.google.com/maps?q=Saddar,Karachi,Pakistan&z=14&output=embed" loading="lazy"
+                title="Store map"></iframe></div>
+        <div class="map-info">
+            <span id="mapAddr">Karachi Main Store | 12 Clock Tower Road, Saddar, Karachi</span>
+            <a id="mapDir" class="btn small" target="_blank" rel="noopener"
+                href="https://www.google.com/maps/dir/?api=1&destination=Saddar,Karachi,Pakistan">Get Directions</a>
+        </div>
+        <p class="near" id="nearMe">Allow location to see your nearest store.</p>
+    </section>
+
+    <section class="section dark">
+        <div class="inner">
+            <p class="sec-eyebrow">IN EVERY STORE</p>
+            <h2 class="sec-title">Store Services</h2>
+            <div class="svc">
+                <div class="card reveal">
+                    <div class="ic">&#9719;</div>
+                    <h3>Watch Repair</h3>
+                    <p>Battery, glass, strap and full movement service by our master watchmakers.</p>
+                </div>
+                <div class="card reveal d1">
+                    <div class="ic">&#10022;</div>
+                    <h3>Free Appraisal</h3>
+                    <p>Bring any watch for a free written valuation.</p>
+                </div>
+                <div class="card reveal d2">
+                    <div class="ic">&#9830;</div>
+                    <h3>Private Viewing</h3>
+                    <p>Book a quiet appointment to view our luxury pieces.</p>
+                </div>
+                <div class="card reveal d3">
+                    <div class="ic">&#10084;</div>
+                    <h3>Gift Wrapping</h3>
+                    <p>Every purchase arrives in a luxury Alberto gift box.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="sec-eyebrow">PLAN YOUR VISIT</p>
+        <h2 class="sec-title">Opening Hours</h2>
+        <div class="hours" id="hoursBox"></div>
+        <p style="text-align:center;color:#bdbdc6;margin-top:16px;font-size:13px">Hours shown are for the Karachi Main
+            Store. Lahore is open daily from 11:00 to 21:00.</p>
+    </section>
+
+    <div class="modal story-modal" id="storyModal">
+        <div class="modal-box"><button class="close">&times;</button>
+            <div id="storyBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="cols">
+            <div>
+                <h4>ALBERTO</h4>
+                <p>Time, Luxury and Elegance Every Second. Proudly serving Pakistan since 1998.</p>
+            </div>
+            <div>
+                <h4>EXPLORE</h4><a href="collection.html">Collection</a><a href="prices.html">Price List</a><a
+                    href="gallery.html">Gallery</a><a href="technology.html">Technology</a>
+            </div>
+            <div>
+                <h4>COMPANY</h4><a href="about.html">About Us</a><a href="stores.html">Store Locator</a><a
+                    href="support.html">Support</a><a href="sitemap.html">Site Map</a>
+            </div>
+            <div>
+                <h4>CONTACT</h4>
+                <p>info@albertowatch.com</p>
+                <p>+92 300 1234567</p>
+                <p>12 Clock Tower Road, Karachi</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="ticker">
+        <div class="ticker-track" id="tickerText">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // ===== folder where the pictures are kept =====
+        // 'imajes/' if they are inside the imajes folder, or '' if they sit beside stores.html
+        var IMG_FOLDER = 'imajes/';
+
+        // ===== store data (hours are 24 hour time, days 0 = Sunday ... 6 = Saturday) =====
+        var stores = {
+            khi: {
+                name: 'Karachi Main Store', open: 10, close: 20, days: [1, 2, 3, 4, 5, 6],
+                addr: '12 Clock Tower Road, Saddar, Karachi',
+                place: 'Saddar,Karachi,Pakistan',
+                lat: 24.8607, lon: 67.0011,
+                img: 'watch-24.jpg', tag: 'OUR FLAGSHIP STORY', title: 'Karachi Main Store',
+                en: [
+                    'In 1998, Mr. Alberto Khan opened a small repair counter on Clock Tower Road in Saddar, Karachi. He had two tools, one bench and a deep love for mechanical watches.',
+                    'Word spread quickly. Families brought in the watches of their fathers and grandfathers, and Alberto restored them with patience and care. By 2005 the little counter had grown into a full boutique, and the first Citizen and Bulova watches arrived on our shelves.',
+                    'Today the Karachi Main Store is the heart of Alberto Watch Company. Our master watchmakers still work behind a glass wall, so every visitor can watch time being mended, one small gear at a time.'
+                ],
+                urTitle: 'کراچی مین اسٹور کی کہانی',
+                ur: [
+                    'سن 1998 میں جناب البرٹو خان نے کراچی کے علاقے صدر میں کلاک ٹاور روڈ پر گھڑیوں کی مرمت کا ایک چھوٹا سا کاؤنٹر کھولا۔ ان کے پاس دو اوزار، ایک میز اور مکینیکل گھڑیوں سے گہری محبت تھی۔',
+                    'بات جلد ہی پھیل گئی۔ لوگ اپنے والد اور دادا کی گھڑیاں لے کر آنے لگے، اور البرٹو نے صبر اور محنت سے انہیں دوبارہ زندہ کیا۔ سن 2005 تک یہ چھوٹا کاؤنٹر ایک مکمل بوتیک بن گیا اور پہلی سٹیزن اور بلووا گھڑیاں ہماری الماریوں میں آئیں۔',
+                    'آج کراچی مین اسٹور البرٹو واچ کمپنی کا دل ہے۔ ہمارے ماہر گھڑی ساز آج بھی شیشے کی دیوار کے پیچھے کام کرتے ہیں تاکہ ہر آنے والا دیکھ سکے کہ وقت کیسے ایک ایک پرزے کے ساتھ سنورتا ہے۔'
+                ]
+            },
+            lhr: {
+                name: 'Lahore Branch', open: 11, close: 21, days: [0, 1, 2, 3, 4, 5, 6],
+                addr: 'Shop 5, Mall of Time, Gulberg, Lahore',
+                place: 'Gulberg,Lahore,Pakistan',
+                lat: 31.5204, lon: 74.3587,
+                img: 'watch-25.jpg', tag: 'THE LAHORE STORY', title: 'Lahore Branch',
+                en: [
+                    'In 2013, after fifteen years in Karachi, Alberto crossed the country to the city of gardens and craftsmen. Lahore had always loved fine things, and it was the natural home for our second store.',
+                    'We opened in the Mall of Time in Gulberg with a bright, welcoming boutique and a small workshop of our own. It was here that our free appraisal service began, and collectors from across Punjab started to visit.',
+                    'The Lahore Branch is open every day of the week. It is where many families choose a first watch for a graduation, a wedding or a new beginning.'
+                ],
+                urTitle: 'لاہور برانچ کی کہانی',
+                ur: [
+                    'سن 2013 میں کراچی میں پندرہ سال گزارنے کے بعد البرٹو نے باغوں اور کاریگروں کے شہر لاہور کا رخ کیا۔ لاہور ہمیشہ سے اچھی چیزوں کا شوقین رہا ہے، اس لیے ہمارے دوسرے اسٹور کے لیے یہی سب سے مناسب جگہ تھی۔',
+                    'ہم نے گلبرگ کے مال آف ٹائم میں ایک روشن اور خوش آمدید کہتا ہوا بوتیک اور اپنی چھوٹی سی ورکشاپ کھولی۔ یہیں سے ہماری مفت قدر شناسی کی خدمت شروع ہوئی اور پنجاب بھر سے شوقین حضرات آنے لگے۔',
+                    'لاہور برانچ ہفتے کے ساتوں دن کھلی رہتی ہے۔ یہاں بہت سے خاندان گریجویشن، شادی یا نئی شروعات کے لیے اپنی پہلی گھڑی منتخب کرتے ہیں۔'
+                ]
+            },
+            isb: {
+                name: 'Islamabad Boutique', open: 0, close: 0, days: [],
+                addr: 'Centaurus Mall, Jinnah Avenue, Islamabad',
+                place: 'Centaurus+Mall,Islamabad,Pakistan',
+                lat: 33.7077, lon: 73.0498,
+                img: 'watch-26.jpg', tag: 'OUR NEXT CHAPTER', title: 'Islamabad Boutique',
+                en: [
+                    'Our third home is rising in the capital. The Islamabad Boutique will open at Centaurus Mall on 1 March 2027, and it is our biggest and most ambitious store so far.',
+                    'It will bring together a luxury showroom, a private viewing salon for collectors, and a repair lounge where you can have coffee while our watchmakers service your watch.',
+                    'Leave your details on the contact page and we will personally invite you to the opening day.'
+                ],
+                urTitle: 'اسلام آباد بوتیک - ہمارا اگلا باب',
+                ur: [
+                    'ہمارا تیسرا گھر دارالحکومت میں تیار ہو رہا ہے۔ اسلام آباد بوتیک یکم مارچ 2027 کو سینٹورس مال میں کھلے گا، اور یہ اب تک کا ہمارا سب سے بڑا اور پرعزم اسٹور ہوگا۔',
+                    'یہاں ایک لگژری شو روم، شوقین حضرات کے لیے نجی نمائش کا کمرہ، اور ایک مرمت لاؤنج ہوگا جہاں آپ چائے کافی پیتے رہیں اور ہمارے ماہر آپ کی گھڑی کی مرمت کریں۔',
+                    'رابطہ صفحے پر اپنی تفصیل چھوڑ دیں، ہم آپ کو افتتاح کے دن خود مدعو کریں گے۔'
+                ]
+            }
+        };
+        function g(id) { return document.getElementById(id); }
+
+        // ===== open / closed badge =====
+        function setStatus(id, s) {
+            try {
+                var now = new Date();
+                var isDay = s.days.indexOf(now.getDay()) !== -1;
+                var h = now.getHours() + now.getMinutes() / 60;
+                var isOpen = isDay && h >= s.open && h < s.close;
+                var el = g(id);
+                el.className = 'status ' + (isOpen ? 'open' : 'closed');
+                el.textContent = isOpen ? 'Open now' : 'Closed now';
+            } catch (e) { }
+        }
+        function updateStatus() { setStatus('stKhi', stores.khi); setStatus('stLhr', stores.lhr); }
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        // ===== countdown to the Islamabad opening =====
+        var openDate = new Date('2027-03-01T10:00:00');
+        function tickCountdown() {
+            var diff = openDate - new Date();
+            if (diff < 0) diff = 0;
+            g('cdD').textContent = Math.floor(diff / 86400000);
+            g('cdH').textContent = Math.floor(diff / 3600000) % 24;
+            g('cdM').textContent = Math.floor(diff / 60000) % 60;
+            g('cdS').textContent = Math.floor(diff / 1000) % 60;
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+
+        // ===== live map (Google map for the chosen store) =====
+        function showMap(key) {
+            var s = stores[key];
+            g('mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(s.place) + '&z=14&output=embed';
+            g('mapAddr').textContent = s.name + ' | ' + s.addr;
+            g('mapDir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.place);
+            var btns = document.querySelectorAll('#mapTabs button');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-m') === key) btns[i].classList.add('on'); else btns[i].classList.remove('on');
+            }
+        }
+        var tabBtns = document.querySelectorAll('#mapTabs button');
+        for (var t = 0; t < tabBtns.length; t++) {
+            tabBtns[t].addEventListener('click', function () { showMap(this.getAttribute('data-m')); });
+        }
+
+        // ===== "View Map" buttons on the store cards =====
+        var mapBtns = document.querySelectorAll('[data-map]');
+        for (var m = 0; m < mapBtns.length; m++) {
+            mapBtns[m].addEventListener('click', function () {
+                showMap(this.getAttribute('data-map'));
+                g('mapSec').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // ===== story popup: English first, Urdu below =====
+        var storyBtns = document.querySelectorAll('[data-story]');
+        for (var b = 0; b < storyBtns.length; b++) {
+            storyBtns[b].addEventListener('click', function () {
+                var s = stores[this.getAttribute('data-story')];
+                var en = '', ur = '';
+                for (var i = 0; i < s.en.length; i++) en += '<p>' + s.en[i] + '</p>';
+                for (var j = 0; j < s.ur.length; j++) ur += '<p>' + s.ur[j] + '</p>';
+                g('storyBody').innerHTML =
+                    '<div class="st-img" style="background-image:url(' + IMG_FOLDER + s.img + ')"></div>' +
+                    '<div class="st-body"><div class="tg">' + s.tag + '</div><h3>' + s.title + '</h3>' + en +
+                    '<div class="urdu-h">' + s.urTitle + '</div><div class="urdu">' + ur + '</div></div>';
+                g('storyModal').classList.add('open');
+            });
+        }
+
+        // ===== close the popup =====
+        var modalEl = g('storyModal');
+        modalEl.addEventListener('click', function (e) { if (e.target === modalEl) modalEl.classList.remove('open'); });
+        var closeBtn = modalEl.querySelector('.close');
+        closeBtn.addEventListener('click', function () { modalEl.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modalEl.classList.remove('open'); });
+
+        // ===== hours table (Karachi) =====
+        (function () {
+            var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            var today = new Date().getDay(), html = '';
+            for (var i = 0; i < names.length; i++) {
+                var isOpen = stores.khi.days.indexOf(i) !== -1;
+                html += '<div class="hr' + (i === today ? ' today' : '') + '"><b>' + names[i] + '</b><span>' + (isOpen ? '10:00 to 20:00' : 'Closed') + '</span></div>';
+            }
+            g('hoursBox').innerHTML = html;
+        })();
+
+        // ===== nearest store, using the browser location =====
+        function km(a, b, c, d) {
+            var R = 6371, dLat = (c - a) * Math.PI / 180, dLon = (d - b) * Math.PI / 180;
+            var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+        }
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (pos) {
+                var best = 'khi', bestKm = 1e9, keys = ['khi', 'lhr'];
+                for (var i = 0; i < keys.length; i++) {
+                    var d = km(pos.coords.latitude, pos.coords.longitude, stores[keys[i]].lat, stores[keys[i]].lon);
+                    if (d < bestKm) { bestKm = d; best = keys[i]; }
+                }
+                g('nearMe').textContent = 'Your nearest store is ' + stores[best].name + ', about ' + Math.round(bestKm) + ' km away.';
+            }, function () { g('nearMe').textContent = 'Location is off. Pick a city above to see its map.'; });
+        }
+    </script>
+</body>
+
+</html>

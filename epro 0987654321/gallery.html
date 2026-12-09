@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Alberto Watch Company</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== charcoal, black and gold gallery ===== */
+        body {
+            background: #121214;
+        }
+
+        /* ----- big featured picture ----- */
+        .g-feature {
+            position: relative;
+            height: 78vh;
+            min-height: 480px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .g-feature .fbg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.4s ease;
+        }
+
+        .g-feature .fbg.on {
+            opacity: 1;
+            animation: gz 10s ease-out forwards;
+        }
+
+        @keyframes gz {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        .g-feature::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .25) 60%, rgba(0, 0, 0, .1) 100%);
+            z-index: 1;
+        }
+
+        .g-feature .ftxt {
+            position: absolute;
+            z-index: 2;
+            left: 7%;
+            bottom: 14%;
+            max-width: 560px;
+        }
+
+        .g-feature .ftag {
+            font-size: 11px;
+            letter-spacing: 8px;
+            color: #d8b45a;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .g-feature h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 76px;
+            font-weight: 600;
+            line-height: 1.05;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .g-feature p {
+            color: #e4e4ea;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .g-feature .fcount {
+            position: absolute;
+            z-index: 2;
+            right: 5%;
+            bottom: 14%;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 120px;
+            font-weight: 300;
+            color: rgba(216, 180, 90, .35);
+            line-height: 1;
+        }
+
+        /* ----- filter bar ----- */
+        .g-bar {
+            position: sticky;
+            top: 86px;
+            z-index: 40;
+            background: rgba(18, 18, 20, .96);
+            border-bottom: 1px solid rgba(216, 180, 90, .35);
+            padding: 16px 24px;
+            backdrop-filter: blur(6px);
+        }
+
+        .g-bar .in {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .g-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .g-filters button {
+            background: transparent;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            color: #d4d4da;
+            padding: 10px 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .g-filters button:hover {
+            color: #d8b45a;
+        }
+
+        .g-filters button.on {
+            color: #d8b45a;
+            border-bottom-color: #d8b45a;
+        }
+
+        .g-tools {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .g-tools .count {
+            color: #9a9aa4;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-right: 10px;
+        }
+
+        .g-tools button {
+            background: transparent;
+            border: 1px solid rgba(216, 180, 90, .6);
+            color: #d8b45a;
+            padding: 10px 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .g-tools button:hover,
+        .g-tools button.on {
+            background: #d8b45a;
+            color: #111;
+        }
+
+        /* ----- mosaic grid ----- */
+        .g-wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 50px 24px 20px;
+        }
+
+        .mosaic {
+            columns: 4;
+            column-gap: 18px;
+        }
+
+        .tile {
+            position: relative;
+            break-inside: avoid;
+            margin-bottom: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #1d1d20;
+            border: 1px solid #2a2a2f;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity .8s ease, transform .8s ease, border-color .4s;
+        }
+
+        .tile.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        .tile:hover {
+            border-color: #d8b45a;
+        }
+
+        .tile img {
+            width: 100%;
+            display: block;
+            transition: transform .8s ease, filter .6s;
+        }
+
+        .tile.tall img {
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+        }
+
+        .tile.wide img {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .tile.sq img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        .tile:hover img {
+            transform: scale(1.08);
+            filter: brightness(.55);
+        }
+
+        .tile .cap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 22px 18px;
+            transform: translateY(100%);
+            transition: transform .5s ease;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .92));
+        }
+
+        .tile:hover .cap {
+            transform: none;
+        }
+
+        .tile .cap small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 5px;
+            color: #d8b45a;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .tile .cap b {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .tile .zoom {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #d8b45a;
+            color: #d8b45a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            opacity: 0;
+            transition: .4s;
+            background: rgba(0, 0, 0, .5);
+        }
+
+        .tile:hover .zoom {
+            opacity: 1;
+        }
+
+        .g-empty {
+            text-align: center;
+            color: #bbb;
+            padding: 70px 0;
+            font-size: 18px;
+            column-span: all;
+        }
+
+        /* ----- story strip ----- */
+        .g-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            margin: 70px 0 0;
+        }
+
+        .g-story .cell {
+            padding: 70px 40px;
+            text-align: center;
+            border-right: 1px solid #2a2a2f;
+            background: #17171a;
+        }
+
+        .g-story .cell:last-child {
+            border-right: 0;
+        }
+
+        .g-story strong {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 70px;
+            font-weight: 300;
+            color: #d8b45a;
+            line-height: 1;
+        }
+
+        .g-story span {
+            display: block;
+            margin: 10px 0 12px;
+            color: #fff;
+            letter-spacing: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .g-story p {
+            color: #bdbdc6;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* ----- moments (horizontal ribbon) ----- */
+        .ribbon {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding: 10px 24px 30px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .ribbon::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .ribbon::-webkit-scrollbar-thumb {
+            background: #d8b45a;
+        }
+
+        .ribbon .rc {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid #2a2a2f;
+            overflow: hidden;
+        }
+
+        .ribbon .rc img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: transform .7s;
+        }
+
+        .ribbon .rc:hover img {
+            transform: scale(1.07);
+        }
+
+        .ribbon .rc div {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .9));
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* ----- lightbox ----- */
+        .lb {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 10, .96);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lb.open {
+            display: flex;
+            animation: fadeIn .3s;
+        }
+
+        .lb-in {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            width: min(1100px, 92vw);
+            max-height: 88vh;
+        }
+
+        .lb-img {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lb-img img {
+            max-width: 100%;
+            max-height: 88vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lb-txt {
+            background: #17171a;
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lb-txt .tg {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: #d8b45a;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .lb-txt h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .lb-txt p {
+            color: #cfcfd8;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+
+        .lb-txt .no {
+            color: #9a9aa4;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 22px;
+        }
+
+        .lb-txt .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lb-x {
+            position: absolute;
+            top: 20px;
+            right: 28px;
+            background: none;
+            border: 0;
+            color: #d8b45a;
+            font-size: 44px;
+            cursor: pointer;
+            z-index: 3;
+            line-height: 1;
+        }
+
+        .lb-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px solid #d8b45a;
+            background: rgba(0, 0, 0, .5);
+            color: #d8b45a;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 3;
+            transition: .3s;
+        }
+
+        .lb-arrow:hover {
+            background: #d8b45a;
+            color: #111;
+        }
+
+        .lb-prev {
+            left: 24px;
+        }
+
+        .lb-next {
+            right: 24px;
+        }
+
+        @media (max-width: 1100px) {
+            .mosaic {
+                columns: 3;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .mosaic {
+                columns: 2;
+            }
+
+            .g-feature h1 {
+                font-size: 44px;
+            }
+
+            .g-feature .fcount {
+                display: none;
+            }
+
+            .g-story {
+                grid-template-columns: 1fr;
+            }
+
+            .lb-in {
+                grid-template-columns: 1fr;
+                overflow-y: auto;
+            }
+
+            .lb-img img {
+                max-height: 50vh;
+            }
+
+            .g-bar {
+                top: 86px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .mosaic {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6" />
+                <line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="4" fill="#c9a24b" />
+            </svg>
+            <span class="brand-name">ALBERTO <small>WATCH COMPANY</small></span>
+        </a>
+        <button class="burger" id="burger">&#9776;</button>
+        <nav class="menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="technology.html">Technology</a>
+            <a href="prices.html">Price List</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="stores.html">Store Locator</a>
+            <a href="support.html">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sitemap.html">Site Map</a>
+        </nav>
+        <div class="visitors">Visitors: <strong id="visitCount">0</strong></div>
+    </header>
+
+    <!-- ===== featured slideshow ===== -->
+    <section class="g-feature" id="gFeature">
+        <div class="fbg on" id="fbgA"></div>
+        <div class="fbg" id="fbgB"></div>
+        <div class="ftxt">
+            <div class="ftag">THE ALBERTO GALLERY</div>
+            <h1 id="fTitle">Moments in Time</h1>
+            <p id="fText">A visual journey through our finest timepieces, from restored vintage classics to modern
+                masterpieces.</p>
+            <a href="#mosaic" class="btn">Explore the Gallery</a>
+        </div>
+        <div class="fcount" id="fCount">01</div>
+    </section>
+
+    <!-- ===== filter bar ===== -->
+    <div class="g-bar">
+        <div class="in">
+            <div class="g-filters" id="gFilters">
+                <button data-f="All" class="on">All</button>
+                <button data-f="Vintage">Vintage</button>
+                <button data-f="Luxury">Luxury</button>
+                <button data-f="Classic">Classic</button>
+                <button data-f="Sports">Sports</button>
+                <button data-f="Smart">Smart</button>
+            </div>
+            <div class="g-tools">
+                <span class="count" id="gCount"></span>
+                <button id="gShuffle">Shuffle</button>
+                <button id="gPlay">Slideshow</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== mosaic ===== -->
+    <div class="g-wrap" id="mosaic">
+        <div class="mosaic" id="mosaicGrid"></div>
+    </div>
+
+    <!-- ===== numbers ===== -->
+    <div class="g-story">
+        <div class="cell reveal"><strong data-count="26">0</strong><span>Photographs</span>
+            <p>A curated selection of our finest timepieces.</p>
+        </div>
+        <div class="cell reveal d1"><strong data-count="5">0</strong><span>Categories</span>
+            <p>Vintage, luxury, classic, sports and smart.</p>
+        </div>
+        <div class="cell reveal d2"><strong data-count="28" data-suffix="+">0</strong><span>Years of craft</span>
+            <p>Serving collectors across Pakistan since 1998.</p>
+        </div>
+    </div>
+
+    <!-- ===== ribbon ===== -->
+    <section class="section" style="max-width:1300px;padding-bottom:30px">
+        <p class="sec-eyebrow">KEEP EXPLORING</p>
+        <h2 class="sec-title">Editor's Picks</h2>
+    </section>
+    <div class="ribbon" id="ribbon"></div>
+
+    <section class="section" style="text-align:center">
+        <p class="sec-eyebrow">LOVE WHAT YOU SEE</p>
+        <h2 class="sec-title">Make It Yours</h2>
+        <a href="collection.html" class="btn">Shop the Collection</a>
+    </section>
+
+    <!-- ===== lightbox ===== -->
+    <div class="lb" id="lb">
+        <button class="lb-x" id="lbX">&times;</button>
+        <button class="lb-arrow lb-prev" id="lbPrev">&#10094;</button>
+        <button class="lb-arrow lb-next" id="lbNext">&#10095;</button>
+        <div class="lb-in">
+            <div class="lb-img"><img id="lbImg" alt=""></div>
+            <div class="lb-txt">
+                <div class="tg" id="lbTag"></div>
+                <h3 id="lbTitle"></h3>
+                <div class="no" id="lbNo"></div>
+                <p id="lbText"></p>
+                <div class="row"><a href="collection.html" class="btn">View in Collection</a><a href="contact.html"
+                        class="btn ghost">Enquire</a></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="cols">
+            <div>
+                <h4>ALBERTO</h4>
+                <p>Time, Luxury and Elegance Every Second. Proudly serving Pakistan since 1998.</p>
+            </div>
+            <div>
+                <h4>EXPLORE</h4><a href="collection.html">Collection</a><a href="prices.html">Price List</a><a
+                    href="gallery.html">Gallery</a><a href="technology.html">Technology</a>
+            </div>
+            <div>
+                <h4>COMPANY</h4><a href="about.html">About Us</a><a href="stores.html">Store Locator</a><a
+                    href="support.html">Support</a><a href="sitemap.html">Site Map</a>
+            </div>
+            <div>
+                <h4>CONTACT</h4>
+                <p>albertowatch@albertowatch.com</p>
+                <p>+92 300 1234567</p>
+                <p>12 Clock Tower Road, Karachi</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="ticker">
+        <div class="ticker-track" id="tickerText">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // ===== folder where the pictures are kept =====
+        // use 'imajes/' if they are inside the imajes folder, or '' if they sit beside gallery.html
+        var IMG_FOLDER = 'imajes/';
+
+        // ================= 26 PHOTOGRAPHS =================
+        // shape: tall, wide or sq (changes the size of the tile in the mosaic)
+        var photos = [
+            { n: 1, title: 'Heritage 1950', cat: 'Vintage', shape: 'tall', text: 'A classic mid-century dress watch with a domed crystal and a warm cream dial.' },
+            { n: 2, title: 'Retro Chrono', cat: 'Vintage', shape: 'wide', text: 'A vintage styled chronograph with crisp sub-dials and a retro feel.' },
+            { n: 3, title: 'Pocket Heirloom', cat: 'Vintage', shape: 'sq', text: 'A restored pocket watch with an engraved case and roman numerals.' },
+            { n: 4, title: 'Aviator 1960', cat: 'Vintage', shape: 'tall', text: 'A pilot inspired design with luminous hands and a clean dial.' },
+            { n: 5, title: 'Railway 1948', cat: 'Vintage', shape: 'wide', text: 'A railway-era watch with a bold, easy to read dial.' },
+            { n: 6, title: 'Submariner Style', cat: 'Luxury', shape: 'tall', text: 'An icon of luxury diving watches with a rozztating ceramic bezel.' },
+            { n: 7, title: 'Datejust Gold', cat: 'Luxury', shape: 'sq', text: 'An elegant gold dress watch with a date window and a fluted bezel.' },
+            { n: 8, title: 'Oyster Perpetual', cat: 'Luxury', shape: 'wide', text: 'Pure, simple and perfectly proportioned everyday luxury.' },
+            { n: 9, title: 'Skeleton Royale', cat: 'Luxury', shape: 'tall', text: 'See the movement work through an open skeleton dial.' },
+            { n: 010, title: 'Lady Runway', cat: 'Luxury', shape: 'sq', text: 'A fashion forward watch with sparkling crystal accents.' },
+            { n: 11, title: 'Gentleman 1972', cat: 'Classic', shape: 'wide', text: 'A slim dress watch inspired by 1970s elegance.' },
+            { n: 12, title: 'Classic Date', cat: 'Classic', shape: 'tall', text: 'Simple, reliable and elegant with a day-date window.' },
+            { n: 13, title: 'Moonlit Dress', cat: 'Classic', shape: 'sq', text: 'A moon-phase dress watch with a deep blue dial.' },
+            { n: 14, title: 'Rose Cascade', cat: 'Classic', shape: 'tall', text: 'A sparkling bracelet watch for special evenings.' },
+            { n: 15, title: 'Eco-Drive Titan', cat: 'Sports', shape: 'wide', text: 'Light powered, light weight and scratch resistant.' },
+            { n: 16, title: 'Chronograph One', cat: 'Sports', shape: 'tall', text: 'A precise sports chronograph that never needs a battery.' },
+            { n: 17, title: 'Diver Pro 300', cat: 'Sports', shape: 'sq', text: 'A rugged diver with a luminous dial and a screw-down crown.' },
+            { n: 18, title: 'Racing Edition', cat: 'Sports', shape: 'wide', text: 'A bold racing chronograph with a tachymeter scale.' },
+            { n: 19, title: 'Smart Pulse', cat: 'Smart', shape: 'tall', text: 'Heart rate, sleep tracking and a 7 day battery.' },
+            { n: 20, title: 'Smart Access', cat: 'Smart', shape: 'sq', text: 'A touchscreen smartwatch with GPS and contactless payments.' },
+            { n: 21, title: 'CZ Smart', cat: 'Smart', shape: 'wide', text: 'A sport smartwatch with a built-in speaker and fitness modes.' },
+            { n: 22, title: 'Smart Hybrid', cat: 'Smart', shape: 'tall', text: 'Real hands with smart notifications and activity tracking.' },
+            { n: 23, title: 'Midnight Edition', cat: 'Luxury', shape: 'wide', text: 'A black dial and gold hands, made for evenings that matter.' },
+            { n: 24, title: 'Golden Hour', cat: 'Luxury', shape: 'tall', text: 'Warm gold tones that catch the light from every angle.' },
+            { n: 25, title: 'Steel Horizon', cat: 'Sports', shape: 'sq', text: 'A brushed steel sports watch built for the open road.' },
+            { n: 26, title: 'Timeless Black', cat: 'Classic', shape: 'tall', text: 'A black classic that goes with every outfit and every year.' }
+        ];
+
+        function fname(n) { return 'watch-' + (n < 10 ? '0' + n : n) + '.jpg'; }
+        function pic(p) { return IMG_FOLDER + fname(p.n); }
+
+        var shown = photos.slice();     // what is on screen now
+        var currentFilter = 'All';
+        var lbIndex = 0;
+
+        // ================= MOSAIC =================
+        var tileObserver = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); tileObserver.unobserve(en.target); } });
+        }, { threshold: .08 });
+
+        function renderMosaic() {
+            var html = '';
+            shown.forEach(function (p, i) {
+                html += '<div class="tile ' + p.shape + '" data-i="' + i + '"><img src="' + pic(p) + '" alt="' + p.title + '" loading="lazy">' +
+                    '<div class="zoom">+</div><div class="cap"><small>' + p.cat + '</small><b>' + p.title + '</b></div></div>';
+            });
+            if (!shown.length) html = '<div class="g-empty">No photographs in this category.</div>';
+            $('mosaicGrid').innerHTML = html;
+            $('gCount').textContent = shown.length + ' photographs';
+            document.querySelectorAll('.tile').forEach(function (t) { tileObserver.observe(t); });
+        }
+
+        $('gFilters').addEventListener('click', function (e) {
+            if (e.target.tagName !== 'BUTTON') return;
+            document.querySelectorAll('#gFilters button').forEach(function (b) { b.classList.remove('on'); });
+            e.target.classList.add('on');
+            currentFilter = e.target.getAttribute('data-f');
+            shown = photos.filter(function (p) { return currentFilter === 'All' || p.cat === currentFilter; });
+            renderMosaic();
+        });
+        $('gShuffle').addEventListener('click', function () {
+            shown.sort(function () { return Math.random() - .5; });
+            renderMosaic();
+        });
+        $('mosaicGrid').addEventListener('click', function (e) {
+            var t = e.target.closest('.tile'); if (!t) return;
+            openLB(parseInt(t.getAttribute('data-i'), 10));
+        });
+
+        // ================= LIGHTBOX =================
+        function openLB(i) {
+            lbIndex = (i + shown.length) % shown.length;
+            var p = shown[lbIndex];
+            $('lbImg').src = pic(p);
+            $('lbTag').textContent = p.cat;
+            $('lbTitle').textContent = p.title;
+            $('lbNo').textContent = (lbIndex + 1) + ' / ' + shown.length;
+            $('lbText').textContent = p.text;
+            $('lb').classList.add('open');
+        }
+        function closeLB() { $('lb').classList.remove('open'); stopShow(); }
+        $('lbX').addEventListener('click', closeLB);
+        $('lbPrev').addEventListener('click', function () { openLB(lbIndex - 1); });
+        $('lbNext').addEventListener('click', function () { openLB(lbIndex + 1); });
+        $('lb').addEventListener('click', function (e) { if (e.target === $('lb')) closeLB(); });
+        document.addEventListener('keydown', function (e) {
+            if (!$('lb').classList.contains('open')) return;
+            if (e.key === 'ArrowRight') openLB(lbIndex + 1);
+            if (e.key === 'ArrowLeft') openLB(lbIndex - 1);
+            if (e.key === 'Escape') closeLB();
+        });
+
+        // ================= SLIDESHOW BUTTON =================
+        var showTimer = null;
+        function stopShow() { clearInterval(showTimer); showTimer = null; $('gPlay').classList.remove('on'); $('gPlay').textContent = 'Slideshow'; }
+        $('gPlay').addEventListener('click', function () {
+            if (showTimer) { stopShow(); return; }
+            if (!shown.length) return;
+            openLB(0);
+            $('gPlay').classList.add('on'); $('gPlay').textContent = 'Stop';
+            showTimer = setInterval(function () { openLB(lbIndex + 1); }, 3000);
+        });
+
+        // ================= FEATURED HERO =================
+        (function () {
+            var picks = [23, 24, 25, 26, 6, 7];
+            var texts = {
+                23: ['Midnight Edition', 'A black dial and gold hands, made for evenings that matter.'],
+                24: ['Golden Hour', 'Warm gold tones that catch the light from every angle.'],
+                25: ['Steel Horizon', 'A brushed steel sports watch built for the open road.'],
+                26: ['Timeless Black', 'A black classic that goes with every outfit and every year.'],
+                6: ['Submariner Style', 'An icon of luxury diving watches with a rotating ceramic bezel.'],
+                7: ['Datejust Gold', 'An elegant gold dress watch with a date window and a fluted bezel.']
+            };
+            var a = $('fbgA'), b = $('fbgB'), front = a, back = b, idx = 0;
+            function show(i) {
+                idx = (i + picks.length) % picks.length;
+                var n = picks[idx];
+                back.style.backgroundImage = "url('" + IMG_FOLDER + fname(n) + "')";
+                back.classList.add('on'); front.classList.remove('on');
+                var t = front; front = back; back = t;
+                $('fTitle').textContent = texts[n][0];
+                $('fText').textContent = texts[n][1];
+                $('fCount').textContent = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+            }
+            a.style.backgroundImage = "url('" + IMG_FOLDER + fname(picks[0]) + "')";
+            setInterval(function () { show(idx + 1); }, 6000);
+        })();
+
+        // ================= EDITOR'S PICKS RIBBON =================
+        (function () {
+            var picks = [6, 7, 9, 23, 24, 16, 14, 3];
+            var html = '';
+            picks.forEach(function (n) {
+                var p = photos.filter(function (x) { return x.n === n; })[0];
+                html += '<div class="rc" data-n="' + n + '"><img src="' + IMG_FOLDER + fname(n) + '" alt="' + p.title + '" loading="lazy"><div>' + p.title + '</div></div>';
+            });
+            $('ribbon').innerHTML = html;
+            $('ribbon').addEventListener('click', function (e) {
+                var c = e.target.closest('.rc'); if (!c) return;
+                var n = parseInt(c.getAttribute('data-n'), 10);
+                shown = photos.slice(); currentFilter = 'All';
+                document.querySelectorAll('#gFilters button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === 'All'); });
+                renderMosaic();
+                for (var i = 0; i < shown.length; i++) if (shown[i].n === n) { openLB(i); break; }
+            });
+        })();
+
+        renderMosaic();
+    </script>
+</body>
+
+</html>

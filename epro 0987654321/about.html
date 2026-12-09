@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Alberto Watch Company</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .a-intro { text-align: center; padding: 80px 24px 10px; max-width: 900px; margin: 0 auto; }
+  .a-intro h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 58px; font-weight: 700; letter-spacing: 4px; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+  .a-intro p { color: #d6d6de; font-size: 16px; line-height: 1.9; }
+  .a-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .val { background: linear-gradient(180deg, #16161e, #0e0e14); border: 1px solid rgba(201,162,75,.4); padding: 34px 26px; text-align: center; transition: .4s; }
+  .val:hover { transform: translateY(-8px); border-color: #c9a24b; }
+  .val .ic { font-size: 36px; color: #c9a24b; margin-bottom: 10px; }
+  .val h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .val p { color: #d6d6de; font-size: 14px; line-height: 1.8; }
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .member { background: #14141c; border: 1px solid rgba(201,162,75,.4); padding: 10px; cursor: pointer; transition: .4s; text-align: center; }
+  .member:hover { transform: translateY(-8px); border-color: #c9a24b; }
+  .member .av { height: 220px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #2a2a36, #0e0e14); font-family: 'Cormorant Garamond', serif; font-size: 80px; color: #c9a24b; font-weight: 700; }
+  .member h4 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #fff; font-weight: 700; margin: 14px 0 2px; }
+  .member span { color: #c9a24b; font-size: 10px; letter-spacing: 4px; font-weight: 700; text-transform: uppercase; }
+  .member p { color: #bdbdc6; font-size: 13px; margin: 10px 0 14px; }
+  .info3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1000px; margin: 0 auto; }
+  .info3 .card { text-align: center; }
+  .info3 .card p { font-size: 16px; color: #fff; }
+  .pop .modal-box { max-width: 560px; border: 0; background: #0c0c11; padding: 44px 40px; text-align: center; }
+  .pop .close { color: #c9a24b; }
+  .pop .tg { font-size: 10px; letter-spacing: 6px; color: #c9a24b; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+  .pop h3 { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: #fff; margin-bottom: 14px; }
+  .pop p { color: #d6d6de; font-size: 15px; line-height: 1.9; }
+  @media (max-width: 1000px) { .a-grid, .info3 { grid-template-columns: 1fr; } .team { grid-template-columns: repeat(2, 1fr); } .a-intro h2 { font-size: 38px; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6"/><line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#c9a24b"/></svg>
+    <span class="brand-name">ALBERTO <small>WATCH COMPANY</small></span>
+  </a>
+  <button class="burger" id="burger">&#9776;</button>
+  <nav class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="technology.html">Technology</a>
+    <a href="prices.html">Price List</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="stores.html">Store Locator</a>
+    <a href="support.html">Support</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="sitemap.html">Site Map</a>
+  </nav>
+  <div class="visitors">Visitors: <strong id="visitCount">0</strong></div>
+</header>
+
+<section class="page-banner">
+  <p>OUR STORY</p>
+  <h1>About Us</h1>
+</section>
+
+<section class="a-intro">
+  <h2 class="reveal">A house of time since 1998</h2>
+  <p class="reveal d1">Alberto Watch Company is a full-service watch repair, appraisal and retail store offering the finest selection of luxury timepieces with first-class service. From Rolex and Citizen Eco-Drive to Bulova and Michael Kors, every watch we sell is authentic and carries our two year warranty.</p>
+</section>
+
+<section class="section">
+  <div class="split">
+    <img class="reveal" src="imajes/watch-04.jpg" alt="Our workshop" onerror="this.style.display='none'">
+    <div class="reveal d1">
+      <p class="sec-eyebrow">WHO WE ARE</p>
+      <h2>Craftsmen first, retailers second</h2>
+      <p>Mr. Alberto Khan opened a small repair counter on Clock Tower Road, Karachi, in 1998. Today our master watchmakers service mechanical, quartz and smart watches of every age, and our boutiques in Karachi and Lahore welcome collectors from all over Pakistan.</p>
+      <a href="stores.html" class="btn">Visit Our Stores</a>
+    </div>
+  </div>
+</section>
+
+<section class="section dark"><div class="inner">
+  <p class="sec-eyebrow">WHAT WE STAND FOR</p>
+  <h2 class="sec-title">Our Values</h2>
+  <div class="a-grid">
+    <div class="val reveal"><div class="ic">&#10022;</div><h3>Authenticity</h3><p>Every watch is genuine and comes with original papers and our certificate.</p></div>
+    <div class="val reveal d1"><div class="ic">&#9830;</div><h3>Craftsmanship</h3><p>Every repair is done by hand, with patience and respect for the watch.</p></div>
+    <div class="val reveal d2"><div class="ic">&#10084;</div><h3>Service</h3><p>We treat every customer like family, from the first visit to the last service.</p></div>
+  </div>
+</div></section>
+
+<section class="section">
+  <div class="stats">
+    <div class="stat reveal"><strong data-count="28" data-suffix="+">0</strong><span>Years of service</span></div>
+    <div class="stat reveal d1"><strong data-count="22">0</strong><span>Watch models</span></div>
+    <div class="stat reveal d2"><strong data-count="5000" data-suffix="+">0</strong><span>Happy customers</span></div>
+    <div class="stat reveal d3"><strong data-count="3">0</strong><span>Stores</span></div>
+  </div>
+</section>
+
+<section class="section dark"><div class="inner">
+  <p class="sec-eyebrow">THE PEOPLE</p>
+  <h2 class="sec-title">Meet Our Team</h2>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="section">
+  <p class="sec-eyebrow">REACH US</p>
+  <h2 class="sec-title">Our Details</h2>
+  <div class="info3">
+    <div class="card reveal"><h3>Email</h3><p>info@albertowatch.com</p></div>
+    <div class="card reveal d1"><h3>Address</h3><p>12 Clock Tower Road, Saddar, Karachi, Pakistan</p></div>
+    <div class="card reveal d2"><h3>Phone</h3><p>+92 300 1234567</p></div>
+  </div>
+  <p style="text-align:center;margin-top:36px"><a href="contact.html" class="btn">Contact Us</a></p>
+</section>
+
+<div class="modal pop" id="popup"><div class="modal-box"><button class="close">&times;</button><div id="popBody"></div></div></div>
+
+<footer class="footer">
+  <div class="cols">
+    <div><h4>ALBERTO</h4><p>Time, Luxury and Elegance Every Second. Proudly serving Pakistan since 1998.</p></div>
+    <div><h4>EXPLORE</h4><a href="collection.html">Collection</a><a href="prices.html">Price List</a><a href="gallery.html">Gallery</a><a href="technology.html">Technology</a></div>
+    <div><h4>COMPANY</h4><a href="about.html">About Us</a><a href="stores.html">Store Locator</a><a href="support.html">Support</a><a href="sitemap.html">Site Map</a></div>
+    <div><h4>CONTACT</h4><p>albertowatch@albertowatch.com</p><p>+92 300 1234567</p><p>12 Clock Tower Road, Karachi</p></div>
+  </div>
+</footer>
+
+<div class="ticker"><div class="ticker-track" id="tickerText">Loading...</div></div>
+<script src="script.js"></script>
+<script>
+var people = [
+  { name: 'Alberto Khan', role: 'Founder', text: 'Alberto Khan started with two tools and a bench in 1998. He still inspects every vintage watch that enters our workshop.' },
+  { name: 'sara Ahmad', role: 'Head Watchmaker', text: 'Sara has over twenty years of experience restoring mechanical movements and leads our repair workshop in Karachi.' },
+  { name: 'Bilal Raza', role: 'Luxury Advisor', text: 'Bilal guides collectors through our Rolex and luxury pieces and arranges private viewings in both cities.' },
+  { name: 'Hina Malik', role: 'Customer Care', text: 'Hina and her team look after every order, warranty claim and appraisal request.' }
+];
+var html = '';
+for (var i = 0; i < people.length; i++) {
+  html += '<div class="member" data-i="' + i + '"><div class="av">' + people[i].name.charAt(0) + '</div><h4>' + people[i].name + '</h4><span>' + people[i].role + '</span><p>Click to read more</p></div>';
+}
+document.getElementById('team').innerHTML = html;
+document.getElementById('team').addEventListener('click', function (e) {
+  var m = e.target.closest('.member'); if (!m) return;
+  var p = people[m.getAttribute('data-i')];
+  document.getElementById('popBody').innerHTML = '<div class="tg">' + p.role + '</div><h3>' + p.name + '</h3><p>' + p.text + '</p>';
+  document.getElementById('popup').classList.add('open');
+});
+</script>
+</body>
+</html>

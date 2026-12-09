@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Map | Alberto Watch Company</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .m-intro {
+            text-align: center;
+            padding: 80px 24px 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .m-intro h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .m-intro p {
+            color: #d6d6de;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .m-search {
+            max-width: 620px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .m-search input {
+            width: 100%;
+            background: #101018;
+            border: 1px solid rgba(201, 162, 75, .6);
+            color: #fff;
+            padding: 16px 22px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .m-search input:focus {
+            outline: none;
+            border-color: #c9a24b;
+            box-shadow: 0 0 18px rgba(201, 162, 75, .25);
+        }
+
+        .m-count {
+            text-align: center;
+            color: #c9a24b;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 16px;
+            text-transform: uppercase;
+        }
+
+        .m-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .m-card {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(180deg, #16161e, #0e0e14);
+            border: 1px solid rgba(201, 162, 75, .4);
+            padding: 30px 26px;
+            transition: .4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .m-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: #c9a24b;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .5s;
+        }
+
+        .m-card:hover {
+            transform: translateY(-8px);
+            border-color: #c9a24b;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, .6), 0 0 20px rgba(201, 162, 75, .2);
+        }
+
+        .m-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .m-card .no {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 700;
+            color: rgba(201, 162, 75, .55);
+            line-height: 1;
+        }
+
+        .m-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            margin: 10px 0 8px;
+        }
+
+        .m-card p {
+            color: #d6d6de;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .m-card .go {
+            color: #c9a24b;
+            font-size: 10px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .m-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #bbb;
+            padding: 50px 0;
+            font-size: 18px;
+        }
+
+        .tree {
+            max-width: 760px;
+            margin: 0 auto;
+            border-left: 1px solid #c9a24b;
+            padding-left: 34px;
+        }
+
+        .tree .root {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #e3bd5f;
+            margin-bottom: 20px;
+            margin-left: -34px;
+            padding-left: 34px;
+        }
+
+        .tree .node {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .tree .node::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 14px;
+            width: 26px;
+            height: 1px;
+            background: #c9a24b;
+        }
+
+        .tree .node>a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .tree .node>a:hover {
+            color: #c9a24b;
+            padding-left: 6px;
+        }
+
+        .tree .kids {
+            margin: 10px 0 8px 22px;
+            padding-left: 22px;
+            border-left: 1px dashed rgba(201, 162, 75, .45);
+        }
+
+        .tree .kids a {
+            display: block;
+            color: #bdbdc6;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 0;
+            transition: .3s;
+        }
+
+        .tree .kids a:hover {
+            color: #c9a24b;
+            padding-left: 6px;
+        }
+
+        .m-help {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .m-help .row {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+
+        @media (max-width: 1000px) {
+            .m-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .m-intro h2 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .m-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6" />
+                <line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="4" fill="#c9a24b" />
+            </svg>
+            <span class="brand-name">ALBERTO <small>WATCH COMPANY</small></span>
+        </a>
+        <button class="burger" id="burger">&#9776;</button>
+        <nav class="menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="technology.html">Technology</a>
+            <a href="prices.html">Price List</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="stores.html">Store Locator</a>
+            <a href="support.html">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sitemap.html">Site Map</a>
+        </nav>
+        <div class="visitors">Visitors: <strong id="visitCount">0</strong></div>
+    </header>
+
+    <section class="page-banner">
+        <p>FIND YOUR WAY</p>
+        <h1>Site Map</h1>
+    </section>
+
+    <section class="m-intro">
+        <h2 class="reveal">Everything in one place</h2>
+        <p class="reveal d1">Every page of the Alberto Watch Company website, with a short description of what you will
+            find there. Type in the box to filter the list.</p>
+    </section>
+
+    <div class="m-search"><input type="text" id="mSearch"
+            placeholder="Search pages, for example price, store or repair"></div>
+    <div class="m-count" id="mCount"></div>
+
+    <section class="section" style="padding-top:40px">
+        <div class="m-grid" id="mGrid"></div>
+    </section>
+
+    <section class="section dark">
+        <div class="inner">
+            <p class="sec-eyebrow">THE STRUCTURE</p>
+            <h2 class="sec-title">How the Site Is Organised</h2>
+            <div class="tree reveal">
+                <div class="root">Alberto Watch Company</div>
+                <div class="node"><a href="index.html">Home</a></div>
+                <div class="node"><a href="collection.html">Collection</a>
+                    <div class="kids"><a href="collection.html">All watches</a><a href="collection.html">Vintage</a><a
+                            href="collection.html">Luxury</a><a href="collection.html">Classic</a><a
+                            href="collection.html">Sports</a><a href="collection.html">Smart watches</a></div>
+                </div>
+                <div class="node"><a href="technology.html">Technology</a>
+                    <div class="kids"><a href="technology.html">Automatic, Quartz, Eco-Drive, Smart</a><a
+                            href="technology.html">Inside a watch</a><a href="technology.html">Water resistance</a>
+                    </div>
+                </div>
+                <div class="node"><a href="prices.html">Price List</a></div>
+                <div class="node"><a href="gallery.html">Gallery</a></div>
+                <div class="node"><a href="stores.html">Store Locator</a>
+                    <div class="kids"><a href="stores.html">Karachi Main Store</a><a href="stores.html">Lahore
+                            Branch</a><a href="stores.html">Islamabad Boutique (opening soon)</a></div>
+                </div>
+                <div class="node"><a href="support.html">Support</a></div>
+                <div class="node"><a href="about.html">About Us</a></div>
+                <div class="node"><a href="contact.html">Contact Us</a></div>
+                <div class="node"><a href="sitemap.html">Site Map</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="m-help reveal">
+            <p class="sec-eyebrow">CAN'T FIND IT?</p>
+            <h2 class="sec-title" style="margin-bottom:16px">We Are Happy to Help</h2>
+            <p style="color:#d6d6de;line-height:1.9">If the page you need is not listed, write to us or call our team
+                and we will guide you.</p>
+            <div class="row"><a href="contact.html" class="btn">Contact Us</a><a href="support.html"
+                    class="btn ghost">Visit Support</a></div>
+            <p style="color:#bdbdc6;margin-top:26px;font-size:14px">info@albertowatch.com | +92 300 1234567 | 12 Clock
+                Tower Road, Karachi</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="cols">
+            <div>
+                <h4>ALBERTO</h4>
+                <p>Time, Luxury and Elegance Every Second. Proudly serving Pakistan since 1998.</p>
+            </div>
+            <div>
+                <h4>EXPLORE</h4><a href="collection.html">Collection</a><a href="prices.html">Price List</a><a
+                    href="gallery.html">Gallery</a><a href="technology.html">Technology</a>
+            </div>
+            <div>
+                <h4>COMPANY</h4><a href="about.html">About Us</a><a href="stores.html">Store Locator</a><a
+                    href="support.html">Support</a><a href="sitemap.html">Site Map</a>
+            </div>
+            <div>
+                <h4>CONTACT</h4>
+                <p>albertowatch@albertowatch.com</p>
+                <p>+92 300 1234567</p>
+                <p>12 Clock Tower Road, Karachi</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="ticker">
+        <div class="ticker-track" id="tickerText">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        var pages = [
+            { n: '01', title: 'Home', url: 'index.html', text: 'The Alberto story, signature watches, our history, awards, stores and frequently asked questions.', keys: 'home welcome signature history awards' },
+            { n: '02', title: 'Collection', url: 'collection.html', text: 'Browse every watch by category, search by name, view details and add your favourites to the cart.', keys: 'watches products vintage luxury classic sports smart buy cart' },
+            { n: '03', title: 'Technology', url: 'technology.html', text: 'Learn how automatic, quartz, solar and smart watches work, and what water resistance really means.', keys: 'automatic quartz eco-drive smart movement water' },
+            { n: '04', title: 'Price List', url: 'prices.html', text: 'Every watch with its price in rupees. Search, filter by category and sort by price.', keys: 'price cost rupees pkr rate' },
+            { n: '05', title: 'Gallery', url: 'gallery.html', text: 'A visual journey through our timepieces with a full-screen viewer and slideshow.', keys: 'photos pictures images slideshow' },
+            { n: '06', title: 'Store Locator', url: 'stores.html', text: 'Our Karachi and Lahore stores, the upcoming Islamabad boutique, opening hours and a live map.', keys: 'store shop map location address karachi lahore islamabad hours' },
+            { n: '07', title: 'Support', url: 'support.html', text: 'Repair, appraisal, warranty and help for your watch.', keys: 'repair help warranty appraisal service' },
+            { n: '08', title: 'About Us', url: 'about.html', text: 'Who we are, our values and our email, address and phone number.', keys: 'company about history values team' },
+            { n: '09', title: 'Contact Us', url: 'contact.html', text: 'Write to us or call our team. Email, address, phone number and a message form.', keys: 'contact email phone address message form' },
+            { n: '10', title: 'Site Map', url: 'sitemap.html', text: 'This page. A complete list of every page on the website.', keys: 'sitemap map pages list' }
+        ];
+
+        function renderMap() {
+            var q = document.getElementById('mSearch').value.toLowerCase().trim();
+            var html = '', count = 0;
+            for (var i = 0; i < pages.length; i++) {
+                var p = pages[i];
+                var hay = (p.title + ' ' + p.text + ' ' + p.keys).toLowerCase();
+                if (q && hay.indexOf(q) === -1) continue;
+                count++;
+                html += '<a class="m-card" href="' + p.url + '"><div class="no">' + p.n + '</div><h3>' + p.title + '</h3><p>' + p.text + '</p><span class="go">Open page &rarr;</span></a>';
+            }
+            if (!count) html = '<div class="m-empty">No pages match your search.</div>';
+            document.getElementById('mGrid').innerHTML = html;
+            document.getElementById('mCount').textContent = count + ' page' + (count === 1 ? '' : 's') + ' shown';
+        }
+        document.getElementById('mSearch').addEventListener('input', renderMap);
+        renderMap();
+    </script>
+</body>
+
+</html>

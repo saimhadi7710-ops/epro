@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection | Alberto Watch Company</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ----- big heading under the banner ----- */
+        .col-intro {
+            text-align: center;
+            padding: 70px 24px 10px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .col-intro h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .col-intro p {
+            color: #d6d6de;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* ----- search and categories ----- */
+        .toolbar {
+            max-width: 1200px;
+            margin: 40px auto 10px;
+            padding: 0 24px;
+        }
+
+        .search-wrap {
+            max-width: 620px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            background: #101018;
+            border: 1px solid rgba(201, 162, 75, .6);
+            color: #fff;
+            padding: 16px 22px 16px 50px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .search-wrap input:focus {
+            outline: none;
+            border-color: #c9a24b;
+            box-shadow: 0 0 18px rgba(201, 162, 75, .25);
+        }
+
+        .search-wrap::before {
+            content: '\2315';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c9a24b;
+            font-size: 24px;
+        }
+
+        .cats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cats button {
+            background: transparent;
+            color: #eee;
+            border: 1px solid #3a3a4a;
+            padding: 12px 26px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .cats button:hover {
+            border-color: #c9a24b;
+            color: #c9a24b;
+        }
+
+        .cats button.on {
+            background: #c9a24b;
+            color: #111;
+            border-color: #c9a24b;
+        }
+
+        .result-count {
+            text-align: center;
+            color: #c9a24b;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 26px 0 0;
+            text-transform: uppercase;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #bbb;
+            padding: 60px 0;
+            font-size: 18px;
+        }
+
+        /* ----- product grid ----- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+        }
+
+        .product {
+            background: linear-gradient(180deg, #16161e 0%, #0e0e14 100%);
+            border: 1px solid rgba(201, 162, 75, .45);
+            padding: 10px 10px 8px;
+            transition: .4s;
+            animation: fadeIn .6s;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .5);
+        }
+
+        .product:hover {
+            border-color: #c9a24b;
+            transform: translateY(-6px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, .6), 0 0 18px rgba(201, 162, 75, .22);
+        }
+
+        .product .imgbox {
+            overflow: hidden;
+            cursor: pointer;
+            background: #1a1a22;
+        }
+
+        .product img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            transition: transform .6s;
+        }
+
+        .product:hover img {
+            transform: scale(1.07);
+        }
+
+        .product .info {
+            padding: 16px 8px 10px;
+            text-align: center;
+        }
+
+        .product h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #fff;
+            font-weight: 700;
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        .product .brand-line {
+            color: #c9a24b;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .product .price {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            color: #e3bd5f;
+            font-size: 25px;
+            font-weight: 700;
+            margin: 10px 0 14px;
+        }
+
+        .product .row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .cart-btn {
+            position: fixed;
+            right: 24px;
+            bottom: 62px;
+            z-index: 70;
+            background: #8c1d2f;
+            color: #fff;
+            border: 1px solid #c9a24b;
+            padding: 14px 22px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cart-btn:hover {
+            background: #c9a24b;
+            color: #111;
+        }
+
+        /* ----- slim luxury popup, no border ----- */
+        .lux-modal .modal-box {
+            max-width: 760px;
+            border: 0;
+            background: #0c0c11;
+            padding: 0;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .8);
+        }
+
+        .lux-modal .close {
+            top: 6px;
+            right: 14px;
+            color: #c9a24b;
+            z-index: 5;
+        }
+
+        .lux {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .lux .pic {
+            background: #15151c;
+        }
+
+        .lux .pic img {
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            max-height: 460px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lux .txt {
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lux .tag {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: #c9a24b;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .lux h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2px;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .lux .lp {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            color: #e3bd5f;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .lux .ds {
+            color: #cfcfd8;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .lux ul {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .lux li {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            font-size: 13px;
+            color: #cfcfd8;
+        }
+
+        .lux li b {
+            color: #c9a24b;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .lux .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ----- purchase form (add to cart) ----- */
+        .buy-modal .modal-box {
+            max-width: 560px;
+            border: 0;
+            background: #0c0c11;
+            padding: 40px 38px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .8);
+        }
+
+        .buy-modal .close {
+            color: #c9a24b;
+        }
+
+        .buy-head {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .buy-head .tag {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: #c9a24b;
+            font-weight: 700;
+        }
+
+        .buy-head h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #fff;
+            margin: 8px 0 4px;
+            letter-spacing: 2px;
+        }
+
+        .buy-head p {
+            color: #cfcfd8;
+            font-size: 14px;
+        }
+
+        .buy-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .buy-form .full {
+            grid-column: 1 / -1;
+        }
+
+        .buy-form label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #c9a24b;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .buy-form input,
+        .buy-form select,
+        .buy-form textarea {
+            width: 100%;
+            background: #14141c;
+            border: 1px solid #2c2c3a;
+            color: #fff;
+            padding: 13px 14px;
+            font-size: 14px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .buy-form input:focus,
+        .buy-form select:focus,
+        .buy-form textarea:focus {
+            outline: none;
+            border-color: #c9a24b;
+        }
+
+        .buy-form .agree {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 12px;
+            color: #cfcfd8;
+            line-height: 1.6;
+        }
+
+        .buy-form .agree input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        .order-note {
+            text-align: center;
+            color: #6fd08c;
+            margin-top: 16px;
+            line-height: 1.7;
+        }
+
+        /* ----- cart list ----- */
+        .cart-modal .modal-box {
+            max-width: 560px;
+            border: 0;
+            background: #0c0c11;
+            padding: 40px 38px;
+        }
+
+        .cart-modal .close {
+            color: #c9a24b;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            color: #eee;
+            font-size: 14px;
+        }
+
+        .cart-item button {
+            background: none;
+            border: 0;
+            color: #c9a24b;
+            cursor: pointer;
+            font-size: 22px;
+            margin-left: 10px;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: #e3bd5f;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 1100px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lux {
+                grid-template-columns: 1fr;
+            }
+
+            .lux .pic img {
+                min-height: 260px;
+            }
+
+            .col-intro h2 {
+                font-size: 38px;
+            }
+
+            .buy-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <svg class="logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#c9a24b" stroke-width="6" />
+                <line x1="50" y1="50" x2="50" y2="22" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <line x1="50" y1="50" x2="70" y2="58" stroke="#c9a24b" stroke-width="5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="4" fill="#c9a24b" />
+            </svg>
+            <span class="brand-name">ALBERTO <small>WATCH COMPANY</small></span>
+        </a>
+        <button class="burger" id="burger">&#9776;</button>
+        <nav class="menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="technology.html">Technology</a>
+            <a href="prices.html">Price List</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="stores.html">Store Locator</a>
+            <a href="support.html">Support</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sitemap.html">Site Map</a>
+        </nav>
+        <div class="visitors">Visitors: <strong id="visitCount">0</strong></div>
+    </header>
+
+    <section class="page-banner">
+        <p>THE COLLECTION</p>
+        <h1>Our Timepieces</h1>
+    </section>
+
+    <section class="col-intro">
+        <h2>Find the watch that tells your story</h2>
+        <p>From restored vintage classics to modern smart watches, every Alberto timepiece is inspected by master
+            watchmakers and covered by a two year international warranty.</p>
+    </section>
+
+    <section class="toolbar">
+        <div class="search-wrap"><input type="text" id="searchBox" placeholder="Search by watch name or brand"></div>
+        <div class="cats" id="cats">
+            <button data-cat="All" class="on">All</button>
+            <button data-cat="Vintage">Vintage</button>
+            <button data-cat="Luxury">Luxury</button>
+            <button data-cat="Classic">Classic</button>
+            <button data-cat="Sports">Sports</button>
+            <button data-cat="Smart">Smart Watches</button>
+        </div>
+        <p class="result-count" id="resultCount"></p>
+    </section>
+
+    <section class="section" style="padding-top:30px">
+        <div class="grid" id="productGrid"></div>
+    </section>
+
+    <button class="cart-btn" id="cartBtn">CART (<span id="cartCount">0</span>)</button>
+
+    <!-- details popup -->
+    <div class="modal lux-modal" id="modal">
+        <div class="modal-box"><button class="close">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- cart list popup -->
+    <div class="modal cart-modal" id="cartModal">
+        <div class="modal-box">
+            <button class="close">&times;</button>
+            <div class="buy-head">
+                <div class="tag">YOUR SELECTION</div>
+                <h3>Shopping Cart</h3>
+            </div>
+            <div id="cartList"></div>
+            <div class="cart-total" id="cartTotal"></div>
+            <button class="btn" id="checkoutBtn" style="width:100%">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- purchase form popup -->
+    <div class="modal buy-modal" id="buyModal">
+        <div class="modal-box">
+            <button class="close">&times;</button>
+            <div class="buy-head">
+                <div class="tag" id="buyTag">PURCHASE ENQUIRY</div>
+                <h3 id="buyTitle">Your Details</h3>
+                <p id="buySub"></p>
+            </div>
+            <form class="buy-form" id="buyForm">
+                <div><label>Title</label><select id="bTitle">
+                        <option>Mr.</option>
+                        <option>Mrs.</option>
+                        <option>Ms.</option>
+                        <option>Dr.</option>
+                    </select></div>
+                <div><label>Full name</label><input type="text" id="bName" required></div>
+                <div><label>Email</label><input type="email" id="bEmail" required></div>
+                <div><label>Phone</label><input type="tel" id="bPhone" required></div>
+                <div class="full"><label>Delivery address</label><textarea id="bAddress" rows="2" required></textarea>
+                </div>
+                <div><label>City</label><input type="text" id="bCity" required></div>
+                <div><label>Preferred store for pick-up</label><select id="bStore">
+                        <option>Home delivery</option>
+                        <option>Karachi Main Store</option>
+                        <option>Lahore Branch</option>
+                    </select></div>
+                <div><label>Payment method</label><select id="bPay">
+                        <option>Cash on delivery</option>
+                        <option>Bank transfer</option>
+                        <option>Pay at store</option>
+                    </select></div>
+                <div><label>Gift packaging</label><select id="bGift">
+                        <option>No</option>
+                        <option>Yes, luxury gift box</option>
+                    </select></div>
+                <div class="full"><label>Message (optional)</label><textarea id="bMsg" rows="2"></textarea></div>
+                <div class="full agree"><input type="checkbox" id="bAgree" required><span>I agree to the terms and to be
+                        contacted by Alberto Watch Company about this order.</span></div>
+                <div class="full"><button type="submit" class="btn" style="width:100%">Submit Request</button></div>
+            </form>
+            <p class="order-note" id="buyNote"></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="cols">
+            <div>
+                <h4>ALBERTO</h4>
+                <p>Time, Luxury and Elegance Every Second. Proudly serving Pakistan since 1998.</p>
+            </div>
+            <div>
+                <h4>EXPLORE</h4><a href="collection.html">Collection</a><a href="prices.html">Price List</a><a
+                    href="gallery.html">Gallery</a><a href="technology.html">Technology</a>
+            </div>
+            <div>
+                <h4>COMPANY</h4><a href="about.html">About Us</a><a href="stores.html">Store Locator</a><a
+                    href="support.html">Support</a><a href="sitemap.html">Site Map</a>
+            </div>
+            <div>
+                <h4>CONTACT</h4>
+                <p>albertowatch@albertowatch.com</p>
+                <p>+92 300 1234567</p>
+                <p>12 Clock Tower Road, Karachi</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="ticker">
+        <div class="ticker-track" id="tickerText">Loading...</div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // ===== folder where the watch pictures are kept =====
+        // use 'imajes/' if they are inside the imajes folder, or '' if they sit beside collection.html
+        var IMG_FOLDER = 'imajes/';
+
+        // ================= WATCH DATA (22 watches, prices in rupees) =================
+        var watches = [
+            { id: 1, name: 'Heritage 1950', brand: 'Bulova', cat: 'Vintage', price: 125000, img: 'watch-01.jpg', movement: 'Hand wound', cs: '36 mm steel', strap: 'Brown leather', water: '30 m', desc: 'A classic mid-century dress watch with a domed crystal and a warm cream dial.' },
+            { id: 2, name: 'Retro Chrono', brand: 'Citizen', cat: 'Vintage', price: 105000, img: 'watch-02.jpg', movement: 'Quartz', cs: '38 mm steel', strap: 'Tan leather', water: '50 m', desc: 'A vintage styled chronograph with crisp sub-dials and a retro feel.' },
+            { id: 3, name: 'Pocket Heirloom', brand: 'Alberto', cat: 'Vintage', price: 172000, img: 'watch-03.jpg', movement: 'Manual', cs: '48 mm brass', strap: 'Gold chain', water: 'None', desc: 'A restored pocket watch with an engraved case and roman numerals.' },
+            { id: 4, name: 'Aviator 1960', brand: 'Bulova', cat: 'Vintage', price: 142000, img: 'watch-04.jpg', movement: 'Automatic', cs: '40 mm steel', strap: 'Black leather', water: '50 m', desc: 'A pilot inspired design with luminous hands and a clean dial.' },
+            { id: 5, name: 'Railway 1948', brand: 'Alberto', cat: 'Vintage', price: 192000, img: 'watch-05.jpg', movement: 'Hand wound', cs: '40 mm steel', strap: 'Grey leather', water: '30 m', desc: 'A railway-era watch with a bold, easy to read dial.' },
+            { id: 6, name: 'Submariner Style', brand: 'Rolex', cat: 'Luxury', price: 2650000, img: 'watch-06.jpg', movement: 'Automatic', cs: '41 mm steel', strap: 'Oyster steel', water: '300 m', desc: 'An icon of luxury diving watches with a rotating ceramic bezel.' },
+            { id: 7, name: 'Datejust Gold', brand: 'Rolex', cat: 'Luxury', price: 4100000, img: 'watch-07.jpg', movement: 'Automatic', cs: '36 mm gold', strap: 'Jubilee gold', water: '100 m', desc: 'An elegant gold dress watch with a date window and a fluted bezel.' },
+            { id: 8, name: 'Oyster Perpetual', brand: 'Rolex', cat: 'Luxury', price: 2180000, img: 'watch-08.jpg', movement: 'Automatic', cs: '39 mm steel', strap: 'Oyster steel', water: '100 m', desc: 'Pure, simple and perfectly proportioned everyday luxury.' },
+            { id: 9, name: 'Skeleton Royale', brand: 'Alberto', cat: 'Luxury', price: 890000, img: 'watch-09.jpg', movement: 'Automatic', cs: '42 mm steel', strap: 'Black alligator', water: '50 m', desc: 'See the movement work through an open skeleton dial.' },
+            { id: 10, name: 'Lady Runway', brand: 'Michael Kors', cat: 'Luxury', price: 82000, img: 'watch-010.jpg', movement: 'Quartz', cs: '38 mm rose gold', strap: 'Rose gold link', water: '50 m', desc: 'A fashion forward watch with sparkling crystal accents.' },
+            { id: 11, name: 'Gentleman 1972', brand: 'Alberto', cat: 'Classic', price: 150000, img: 'watch-11.jpg', movement: 'Automatic', cs: '37 mm steel', strap: 'Navy leather', water: '30 m', desc: 'A slim dress watch inspired by 1970s elegance.' },
+            { id: 12, name: 'Classic Date', brand: 'Citizen', cat: 'Classic', price: 118000, img: 'watch-12.jpg', movement: 'Quartz', cs: '39 mm steel', strap: 'Steel bracelet', water: '50 m', desc: 'Simple, reliable and elegant with a day-date window.' },
+            { id: 13, name: 'Moonlit Dress', brand: 'Bulova', cat: 'Classic', price: 156000, img: 'watch-13.jpg', movement: 'Automatic', cs: '38 mm gold-tone', strap: 'Black leather', water: '30 m', desc: 'A moon-phase dress watch with a deep blue dial.' },
+            { id: 14, name: 'Rose Cascade', brand: 'Michael Kors', cat: 'Classic', price: 94000, img: 'watch-14.jpg', movement: 'Quartz', cs: '36 mm rose gold', strap: 'Rose gold link', water: '50 m', desc: 'A sparkling bracelet watch for special evenings.' },
+            { id: 15, name: 'Eco-Drive Titan', brand: 'Citizen', cat: 'Sports', price: 202000, img: 'watch-15.jpg', movement: 'Eco-Drive solar', cs: '42 mm titanium', strap: 'Titanium link', water: '100 m', desc: 'Light powered, light weight and scratch resistant.' },
+            { id: 16, name: 'Chronograph One', brand: 'Citizen', cat: 'Sports', price: 248000, img: 'watch-16.jpg', movement: 'Eco-Drive solar', cs: '43 mm steel', strap: 'Steel bracelet', water: '200 m', desc: 'A precise sports chronograph that never needs a battery.' },
+            { id: 17, name: 'Diver Pro 300', brand: 'Alberto', cat: 'Sports', price: 176000, img: 'watch-17.jpg', movement: 'Automatic', cs: '44 mm steel', strap: 'Rubber', water: '300 m', desc: 'A rugged diver with a luminous dial and a screw-down crown.' },
+            { id: 18, name: 'Racing Edition', brand: 'Bulova', cat: 'Sports', price: 134000, img: 'watch-18.jpg', movement: 'Quartz', cs: '45 mm steel', strap: 'Black rubber', water: '100 m', desc: 'A bold racing chronograph with a tachymeter scale.' },
+            { id: 19, name: 'Smart Pulse', brand: 'Alberto', cat: 'Smart', price: 56000, img: 'watch-19.jpg', movement: 'Digital', cs: '44 mm aluminium', strap: 'Silicone', water: '50 m', desc: 'Heart rate, sleep tracking and a 7 day battery.' },
+            { id: 20, name: 'Smart Access', brand: 'Michael Kors', cat: 'Smart', price: 98000, img: 'watch-20.jpg', movement: 'Digital', cs: '43 mm steel', strap: 'Mesh', water: '30 m', desc: 'A touchscreen smartwatch with GPS and contactless payments.' },
+            { id: 21, name: 'CZ Smart', brand: 'Citizen', cat: 'Smart', price: 110000, img: 'watch-21.jpg', movement: 'Digital', cs: '44 mm steel', strap: 'Rubber', water: '50 m', desc: 'A sport smartwatch with a built-in speaker and fitness modes.' },
+            { id: 22, name: 'Smart Hybrid', brand: 'Bulova', cat: 'Smart', price: 88000, img: 'watch-22.jpg', movement: 'Hybrid', cs: '40 mm steel', strap: 'Leather', water: '50 m', desc: 'Real hands with smart notifications and activity tracking.' }
+        ];
+        var catNames = { Vintage: 'Vintage', Luxury: 'Luxury', Classic: 'Classic', Sports: 'Sports', Smart: 'Smart Watches' };
+
+        var cart = JSON.parse(localStorage.getItem('albertoCart') || '[]');
+        var currentCat = 'All', searchText = '', buyingOne = null;
+
+        function money(n) { return 'Rs. ' + n.toLocaleString('en-PK'); }
+        function src(w) { return IMG_FOLDER + w.img; }
+        function find(id) { return watches.filter(function (x) { return x.id == id; })[0]; }
+
+        // ================= SEARCH + CATEGORY + GRID =================
+        function renderProducts() {
+            var q = searchText.toLowerCase().trim();
+            var list = watches.filter(function (w) {
+                var okCat = currentCat === 'All' || w.cat === currentCat;
+                var okText = !q || (w.name + ' ' + w.brand + ' ' + w.cat).toLowerCase().indexOf(q) !== -1;
+                return okCat && okText;
+            });
+            var html = '';
+            list.forEach(function (w) {
+                html += '<div class="product"><div class="imgbox" data-view="' + w.id + '"><img src="' + src(w) + '" alt="' + w.name + '"></div>' +
+                    '<div class="info"><h4>' + w.name + '</h4><span class="brand-line">' + w.brand + ' | ' + catNames[w.cat] + '</span>' +
+                    '<span class="price">' + money(w.price) + '</span>' +
+                    '<div class="row"><button class="btn small ghost" data-view="' + w.id + '">View Details</button>' +
+                    '<button class="btn small" data-add="' + w.id + '">Add to Cart</button></div></div></div>';
+            });
+            if (!list.length) html = '<div class="empty">No watches found. Try another name or category.</div>';
+            $('productGrid').innerHTML = html;
+            $('resultCount').textContent = list.length + ' watch' + (list.length === 1 ? '' : 'es') + ' shown';
+        }
+        $('cats').addEventListener('click', function (e) {
+            if (e.target.tagName !== 'BUTTON') return;
+            document.querySelectorAll('#cats button').forEach(function (b) { b.classList.remove('on'); });
+            e.target.classList.add('on');
+            currentCat = e.target.getAttribute('data-cat');
+            renderProducts();
+        });
+        $('searchBox').addEventListener('input', function () { searchText = this.value; renderProducts(); });
+
+        // ================= CLICKS: view / add / buy =================
+        document.addEventListener('click', function (e) {
+            var v = e.target.closest('[data-view]');
+            var a = e.target.closest('[data-add]');
+            var b = e.target.closest('[data-buy]');
+            if (v) showDetails(v.getAttribute('data-view'));
+            if (a) addToCart(a.getAttribute('data-add'));
+            if (b) startBuy(b.getAttribute('data-buy'));
+        });
+
+        // ================= LUXURY DETAILS POPUP =================
+        function showDetails(id) {
+            var w = find(id);
+            $('modalBody').innerHTML =
+                '<div class="lux"><div class="pic"><img src="' + src(w) + '" alt="' + w.name + '"></div>' +
+                '<div class="txt"><div class="tag">' + w.brand + ' | ' + catNames[w.cat] + '</div>' +
+                '<h3>' + w.name + '</h3><div class="lp">' + money(w.price) + '</div><p class="ds">' + w.desc + '</p>' +
+                '<ul><li><b>Movement</b><span>' + w.movement + '</span></li><li><b>Case</b><span>' + w.cs + '</span></li>' +
+                '<li><b>Strap</b><span>' + w.strap + '</span></li><li><b>Water resistance</b><span>' + w.water + '</span></li><li><b>Warranty</b><span>2 years</span></li></ul>' +
+                '<div class="row"><button class="btn" data-buy="' + w.id + '">Buy Now</button>' +
+                '<button class="btn ghost" data-add="' + w.id + '">Add to Cart</button></div></div></div>';
+            openModal('modal');
+        }
+
+        // ================= CART =================
+        function saveCart() { localStorage.setItem('albertoCart', JSON.stringify(cart)); $('cartCount').textContent = cart.length; }
+        function addToCart(id) {
+            cart.push(parseInt(id, 10)); saveCart();
+            closeModal('modal');
+            startBuy(id, true);   // opens the details form straight away
+        }
+        function renderCart() {
+            var html = '', total = 0;
+            if (!cart.length) html = '<p style="color:#bbb;text-align:center">Your cart is empty.</p>';
+            cart.forEach(function (id, i) {
+                var w = find(id); total += w.price;
+                html += '<div class="cart-item"><span>' + w.name + ' <small style="color:#c9a24b">(' + w.brand + ')</small></span><span>' + money(w.price) + '<button data-remove="' + i + '">&times;</button></span></div>';
+            });
+            $('cartList').innerHTML = html;
+            $('cartTotal').textContent = cart.length ? 'Total: ' + money(total) : '';
+        }
+        $('cartBtn').addEventListener('click', function () { renderCart(); openModal('cartModal'); });
+        $('cartList').addEventListener('click', function (e) {
+            var r = e.target.getAttribute('data-remove');
+            if (r === null) return;
+            cart.splice(parseInt(r, 10), 1); saveCart(); renderCart();
+        });
+        $('checkoutBtn').addEventListener('click', function () {
+            if (!cart.length) return;
+            buyingOne = null; closeModal('cartModal');
+            var total = 0; cart.forEach(function (id) { total += find(id).price; });
+            $('buyTag').textContent = 'CHECKOUT';
+            $('buyTitle').textContent = 'Your Details';
+            $('buySub').textContent = cart.length + ' item(s) | Total ' + money(total);
+            $('buyNote').textContent = ''; openModal('buyModal');
+        });
+
+        // ================= PURCHASE FORM =================
+        function startBuy(id, fromCart) {
+            buyingOne = find(id); closeModal('modal');
+            $('buyTag').textContent = fromCart ? 'ADDED TO YOUR CART' : 'PURCHASE ENQUIRY';
+            $('buyTitle').textContent = 'Your Details';
+            $('buySub').textContent = buyingOne.name + ' | ' + money(buyingOne.price);
+            $('buyNote').textContent = ''; openModal('buyModal');
+        }
+        $('buyForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var who = $('bTitle').value + ' ' + $('bName').value;
+            $('buyNote').innerHTML = 'Thank you, ' + who + '.<br>Your request has been received. A member of our team will contact you on ' + $('bPhone').value + ' shortly.';
+            this.reset();
+        });
+
+        // ================= START =================
+        saveCart();
+        renderProducts();
+    </script>
+</body>
+
+</html>
